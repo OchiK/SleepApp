@@ -69,6 +69,25 @@ final class StorageService {
             throw error
         }
     }
+
+    /// Completes onboarding in one transaction and seeds the dashboard with an
+    /// active schedule when the user does not already have one.
+    func completeOnboarding(
+        profile: ClinicalProfile,
+        initialPlan: CompressionPlan
+    ) throws {
+        do {
+            let plans = try modelContext.fetch(FetchDescriptor<CompressionPlan>())
+            modelContext.insert(profile)
+            if !plans.contains(where: { $0.statusRawValue == "active" }) {
+                modelContext.insert(initialPlan)
+            }
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
+    }
     
     func fetchClinicalProfile() throws -> ClinicalProfile? {
         let descriptor = FetchDescriptor<ClinicalProfile>()
