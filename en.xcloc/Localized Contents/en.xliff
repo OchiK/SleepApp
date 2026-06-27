@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="en.lproj/SleepApp-InfoPlist.strings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>SleepApp</source>
+        <target>SleepApp</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="SleepApp/Resources/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="%@ / 8" xml:space="preserve">
+        <source>%@ / 8</source>
+        <target state="new">%@ / 8</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ / 10" xml:space="preserve">
+        <source>%@ / 10</source>
+        <target state="new">%@ / 10</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ of %@ entries this week are valid" xml:space="preserve">
+        <source>%1$@ of %2$@ entries this week are valid</source>
+        <target state="new">%1$@ of %2$@ entries this week are valid</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@h" xml:space="preserve">
+        <source>%@h</source>
+        <target state="new">%@h</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@h %@m" xml:space="preserve">
+        <source>%1$@h %2$@m</source>
+        <target state="new">%1$@h %2$@m</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="0 = worst, 10 = best/most" xml:space="preserve">
+        <source>0 = worst, 10 = best/most</source>
+        <target state="new">0 = worst, 10 = best/most</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="7 h" xml:space="preserve">
+        <source>7 h</source>
+        <target state="new">7 h</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="7-Day Avg Sleep Efficiency" xml:space="preserve">
+        <source>7-Day Avg Sleep Efficiency</source>
+        <target state="new">7-Day Avg Sleep Efficiency</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A safety hold will be applied — your sleep window will not be compressed at next review." xml:space="preserve">
+        <source>A safety hold will be applied — your sleep window will not be compressed at next review.</source>
+        <target state="new">A safety hold will be applied — your sleep window will not be compressed at next review.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Active Sleep Window" xml:space="preserve">
+        <source>Active Sleep Window</source>
+        <target state="new">Active Sleep Window</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Answer these brief clinical questions honestly. Your responses are stored only on this device and guide the therapy parameters." xml:space="preserve">
+        <source>Answer these brief clinical questions honestly. Your responses are stored only on this device and guide the therapy parameters.</source>
+        <target state="new">Answer these brief clinical questions honestly. Your responses are stored only on this device and guide the therapy parameters.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Based on %@ valid night%@" xml:space="preserve">
+        <source>Based on %1$@ valid night%2$@</source>
+        <target state="new">Based on %1$@ valid night%2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Based on your answers, please discuss CBT-I sleep restriction with your physician before proceeding. You may continue, but do so with caution." xml:space="preserve">
+        <source>Based on your answers, please discuss CBT-I sleep restriction with your physician before proceeding. You may continue, but do so with caution.</source>
+        <target state="new">Based on your answers, please discuss CBT-I sleep restriction with your physician before proceeding. You may continue, but do so with caution.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Complete your first Weekly Review to set a schedule." xml:space="preserve">
+        <source>Complete your first Weekly Review to set a schedule.</source>
+        <target state="new">Complete your first Weekly Review to set a schedule.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Contraindications" xml:space="preserve">
+        <source>Contraindications</source>
+        <target state="new">Contraindications</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Could not save the schedule: %@" xml:space="preserve">
+        <source>Could not save the schedule: %@</source>
+        <target state="new">Could not save the schedule: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Could not save your screening: %@" xml:space="preserve">
+        <source>Could not save your screening: %@</source>
+        <target state="new">Could not save your screening: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Dates can span midnight." xml:space="preserve">
+        <source>Dates can span midnight.</source>
+        <target state="new">Dates can span midnight.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Fixed Wake Time" xml:space="preserve">
+        <source>Fixed Wake Time</source>
+        <target state="new">Fixed Wake Time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="High OSA risk detected (score ≥ 5 or ≥ 3 with male sex, high BMI, or thick neck). Your minimum sleep window will be set to 6 hours." xml:space="preserve">
+        <source>High OSA risk detected (score ≥ 5 or ≥ 3 with male sex, high BMI, or thick neck). Your minimum sleep window will be set to 6 hours.</source>
+        <target state="new">High OSA risk detected (score ≥ 5 or ≥ 3 with male sex, high BMI, or thick neck). Your minimum sleep window will be set to 6 hours.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I felt unsafe due to sleepiness today" xml:space="preserve">
+        <source>I felt unsafe due to sleepiness today</source>
+        <target state="new">I felt unsafe due to sleepiness today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last night's sleep session" xml:space="preserve">
+        <source>Last night's sleep session</source>
+        <target state="new">Last night's sleep session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let's make sure CBT-I is right for you." xml:space="preserve">
+        <source>Let's make sure CBT-I is right for you.</source>
+        <target state="new">Let's make sure CBT-I is right for you.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Log at least 4 nights to receive your first recommendation." xml:space="preserve">
+        <source>Log at least 4 nights to receive your first recommendation.</source>
+        <target state="new">Log at least 4 nights to receive your first recommendation.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Need at least 4 valid nights. You have %@ so far." xml:space="preserve">
+        <source>Need at least 4 valid nights. You have %@ so far.</source>
+        <target state="new">Need at least 4 valid nights. You have %@ so far.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No active sleep schedule" xml:space="preserve">
+        <source>No active sleep schedule</source>
+        <target state="new">No active sleep schedule</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No valid diary entries yet." xml:space="preserve">
+        <source>No valid diary entries yet.</source>
+        <target state="new">No valid diary entries yet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Notes" xml:space="preserve">
+        <source>Notes</source>
+        <target state="new">Notes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OSA Risk Score" xml:space="preserve">
+        <source>OSA Risk Score</source>
+        <target state="new">OSA Risk Score</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One or more contraindications flagged. CBT-I sleep restriction requires physician clearance before starting." xml:space="preserve">
+        <source>One or more contraindications flagged. CBT-I sleep restriction requires physician clearance before starting.</source>
+        <target state="new">One or more contraindications flagged. CBT-I sleep restriction requires physician clearance before starting.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Physician Consultation Required" xml:space="preserve">
+        <source>Physician Consultation Required</source>
+        <target state="new">Physician Consultation Required</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Proposed Schedule" xml:space="preserve">
+        <source>Proposed Schedule</source>
+        <target state="new">Proposed Schedule</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ratings" xml:space="preserve">
+        <source>Ratings</source>
+        <target state="new">Ratings</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recommendation" xml:space="preserve">
+        <source>Recommendation</source>
+        <target state="new">Recommendation</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="STOP-Bang Screening" xml:space="preserve">
+        <source>STOP-Bang Screening</source>
+        <target state="new">STOP-Bang Screening</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Safety" xml:space="preserve">
+        <source>Safety</source>
+        <target state="new">Safety</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Safety Flag Active" xml:space="preserve">
+        <source>Safety Flag Active</source>
+        <target state="new">Safety Flag Active</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Schedule applied successfully." xml:space="preserve">
+        <source>Schedule applied successfully.</source>
+        <target state="new">Schedule applied successfully.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Score" xml:space="preserve">
+        <source>Score</source>
+        <target state="new">Score</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sleep Interruptions" xml:space="preserve">
+        <source>Sleep Interruptions</source>
+        <target state="new">Sleep Interruptions</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sleep Times" xml:space="preserve">
+        <source>Sleep Times</source>
+        <target state="new">Sleep Times</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="These 8 questions screen for obstructive sleep apnea risk." xml:space="preserve">
+        <source>These 8 questions screen for obstructive sleep apnea risk.</source>
+        <target state="new">These 8 questions screen for obstructive sleep apnea risk.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="These conditions may require medical supervision during sleep restriction therapy." xml:space="preserve">
+        <source>These conditions may require medical supervision during sleep restriction therapy.</source>
+        <target state="new">These conditions may require medical supervision during sleep restriction therapy.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This Week" xml:space="preserve">
+        <source>This Week</source>
+        <target state="new">This Week</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This Week's Summary" xml:space="preserve">
+        <source>This Week's Summary</source>
+        <target state="new">This Week's Summary</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Window: %@" xml:space="preserve">
+        <source>Window: %@</source>
+        <target state="new">Window: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your screening identified a condition that may need medical supervision during sleep restriction therapy." xml:space="preserve">
+        <source>Your screening identified a condition that may need medical supervision during sleep restriction therapy.</source>
+        <target state="new">Your screening identified a condition that may need medical supervision during sleep restriction therapy.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your sleep diary entry has been recorded." xml:space="preserve">
+        <source>Your sleep diary entry has been recorded.</source>
+        <target state="new">Your sleep diary entry has been recorded.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your sleep window will not be compressed at next review." xml:space="preserve">
+        <source>Your sleep window will not be compressed at next review.</source>
+        <target state="new">Your sleep window will not be compressed at next review.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or an active contraindication was detected. Please consult your physician before resuming sleep restriction." xml:space="preserve">
+        <source>Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or an active contraindication was detected. Please consult your physician before resuming sleep restriction.</source>
+        <target state="new">Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or an active contraindication was detected. Please consult your physician before resuming sleep restriction.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="→" xml:space="preserve">
+        <source>→</source>
+        <target state="new">→</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

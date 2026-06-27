@@ -1,0 +1,180 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ / 8" : {
+
+    },
+    "%@ / 10" : {
+
+    },
+    "%@ of %@ entries this week are valid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ entries this week are valid"
+          }
+        }
+      }
+    },
+    "%@h" : {
+
+    },
+    "%@h %@m" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@h %2$@m"
+          }
+        }
+      }
+    },
+    "→" : {
+
+    },
+    "0 = worst, 10 = best/most" : {
+
+    },
+    "7 h" : {
+
+    },
+    "7-Day Avg Sleep Efficiency" : {
+
+    },
+    "A safety hold will be applied — your sleep window will not be compressed at next review." : {
+
+    },
+    "Active Sleep Window" : {
+
+    },
+    "Answer these brief clinical questions honestly. Your responses are stored only on this device and guide the therapy parameters." : {
+
+    },
+    "Based on %@ valid night%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Based on %1$@ valid night%2$@"
+          }
+        }
+      }
+    },
+    "Based on your answers, please discuss CBT-I sleep restriction with your physician before proceeding. You may continue, but do so with caution." : {
+
+    },
+    "Complete your first Weekly Review to set a schedule." : {
+
+    },
+    "Contraindications" : {
+
+    },
+    "Could not save the schedule: %@" : {
+
+    },
+    "Could not save your screening: %@" : {
+
+    },
+    "Dates can span midnight." : {
+
+    },
+    "Fixed Wake Time" : {
+
+    },
+    "High OSA risk detected (score ≥ 5 or ≥ 3 with male sex, high BMI, or thick neck). Your minimum sleep window will be set to 6 hours." : {
+
+    },
+    "I felt unsafe due to sleepiness today" : {
+
+    },
+    "Last night's sleep session" : {
+
+    },
+    "Let's make sure CBT-I is right for you." : {
+
+    },
+    "Log at least 4 nights to receive your first recommendation." : {
+
+    },
+    "Need at least 4 valid nights. You have %@ so far." : {
+
+    },
+    "No active sleep schedule" : {
+
+    },
+    "No valid diary entries yet." : {
+
+    },
+    "Notes" : {
+
+    },
+    "One or more contraindications flagged. CBT-I sleep restriction requires physician clearance before starting." : {
+
+    },
+    "OSA Risk Score" : {
+
+    },
+    "Physician Consultation Required" : {
+
+    },
+    "Proposed Schedule" : {
+
+    },
+    "Ratings" : {
+
+    },
+    "Recommendation" : {
+
+    },
+    "Safety" : {
+
+    },
+    "Safety Flag Active" : {
+
+    },
+    "Schedule applied successfully." : {
+
+    },
+    "Score" : {
+
+    },
+    "Sleep Interruptions" : {
+
+    },
+    "Sleep Times" : {
+
+    },
+    "STOP-Bang Screening" : {
+
+    },
+    "These 8 questions screen for obstructive sleep apnea risk." : {
+
+    },
+    "These conditions may require medical supervision during sleep restriction therapy." : {
+
+    },
+    "This Week" : {
+
+    },
+    "This Week's Summary" : {
+
+    },
+    "Window: %@" : {
+
+    },
+    "Your screening identified a condition that may need medical supervision during sleep restriction therapy." : {
+
+    },
+    "Your sleep diary entry has been recorded." : {
+
+    },
+    "Your sleep window will not be compressed at next review." : {
+
+    },
+    "Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or an active contraindication was detected. Please consult your physician before resuming sleep restriction." : {
+
+    }
+  },
+  "version" : "1.0"
+}
