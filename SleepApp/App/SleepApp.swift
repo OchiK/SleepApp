@@ -3,6 +3,8 @@ import SwiftData
 
 @main
 struct SleepApp: App {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var circadianPalette = CircadianPaletteMonitor.shared
 
     // Initialized once with version-locked schema and no CloudKit.
     private let container: ModelContainer = {
@@ -27,6 +29,14 @@ struct SleepApp: App {
         WindowGroup {
             RootView(container: container)
                 .tint(Color.brand)
+                .onChange(of: circadianPalette.isEvening) { _, _ in
+                    configureNavigationBarAppearance()
+                }
+                .onChange(of: scenePhase) { _, newPhase in
+                    guard newPhase == .active else { return }
+                    circadianPalette.refresh()
+                    configureNavigationBarAppearance()
+                }
         }
         .modelContainer(container)
     }

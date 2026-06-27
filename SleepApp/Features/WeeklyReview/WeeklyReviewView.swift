@@ -282,9 +282,9 @@ struct StatsCard: View {
     }
 
     private func seGrade(_ se: Double) -> LocalizedStringKey {
-        if se >= 90 { return "excellent" }
-        if se >= 85 { return "acceptable" }
-        return "low"
+        if se >= 90 { return "highly efficient" }
+        if se >= 85 { return "healthy range" }
+        return "building drive"
     }
 }
 
@@ -315,10 +315,10 @@ struct ActionCard: View {
 
     private var label: LocalizedStringKey {
         switch result.action {
-        case .expand:           return "Add 15 min to sleep time"
-        case .compress:         return "Reduce sleep time by 15 min"
-        case .hold:             return "Keep sleep time the same"
-        case .safetyHold:       return "Safety pause — no changes"
+        case .expand:           return "Expanding Sleep Opportunity"
+        case .compress:         return "Consolidating Sleep Window"
+        case .hold:             return "Maintaining Sleep Schedule"
+        case .safetyHold:       return "Safety Stability Hold"
         case .insufficientData: return "Insufficient data"
         }
     }
@@ -333,13 +333,12 @@ struct ActionCard: View {
         }
     }
 
-    // Design-token colors: Expand → brandAction (emerald), Hold → warning, Compress/Safety → error
     private var accentColor: Color {
         switch result.action {
         case .expand:           return Color.brandAction
-        case .hold:             return Color.seWarning
-        case .compress:         return Color.seError
-        case .safetyHold:       return Color.seError
+        case .hold:             return Color.brand
+        case .compress:         return Color.seWarning
+        case .safetyHold:       return Color.seWarning
         case .insufficientData: return Color.seNeutral
         }
     }
@@ -347,22 +346,48 @@ struct ActionCard: View {
     private var containerColor: Color {
         switch result.action {
         case .expand:           return Color.secondaryContainer
-        case .hold:             return Color.warningContainer
-        case .compress:         return Color.errorContainer
-        case .safetyHold:       return Color.errorContainer
+        case .hold:             return Color.primaryContainer
+        case .compress:         return Color.warningContainer
+        case .safetyHold:       return Color.warningContainer
         case .insufficientData: return Color.primaryContainer
         }
     }
 
-    private var reasonText: LocalizedStringKey {
+    private var reasonText: String {
+        let seStr = String(format: "%.1f", result.averageSE)
         switch result.reasonCode {
-        case "safety_contraindication_or_sleepiness": return "Safety warning active"
-        case "needs_4_nights": return "Needs 4 nights of data"
-        case "se_between_85_90": return "Sleep quality is acceptable"
-        case "se_ge_90": return "Sleep quality is excellent"
-        case "se_lt_85": return "Sleep quality is low"
-        case "hit_minimum_floor": return "Minimum sleep time reached"
-        default: return LocalizedStringKey(result.reasonCode)
+        case "se_lt_85":
+            let format = String(
+                localized: "weekly_review.reason.se_lt_85",
+                defaultValue: "Your average sleep efficiency was %@%%. We are focusing your sleep window by 15 minutes to strengthen your sleep drive and reduce time awake in bed."
+            )
+            return String(format: format, seStr)
+        case "se_between_85_90":
+            let format = String(
+                localized: "weekly_review.reason.se_between_85_90",
+                defaultValue: "Your sleep efficiency was %@%%. Keep this schedule consistent to lock in your sleep drive."
+            )
+            return String(format: format, seStr)
+        case "se_ge_90":
+            let format = String(
+                localized: "weekly_review.reason.se_ge_90",
+                defaultValue: "Excellent work. Your sleep efficiency was %@%%. We are adding 15 minutes of sleep opportunity this week."
+            )
+            return String(format: format, seStr)
+        case "safety_contraindication_or_sleepiness":
+            return String(
+                localized: "weekly_review.reason.safety_hold",
+                defaultValue: "Safety first: We've locked your schedule to keep you alert and safe during the day."
+            )
+        case "hit_minimum_floor":
+            return String(
+                localized: "weekly_review.reason.minimum_floor",
+                defaultValue: "Your sleep window is consolidated to its safe clinical limit. Let's focus on consistency this week."
+            )
+        case "needs_4_nights":
+            return String(localized: "Needs 4 nights of data")
+        default:
+            return result.reasonCode
         }
     }
 

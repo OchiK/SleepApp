@@ -1,18 +1,85 @@
 import SwiftUI
 import UIKit
+import Observation
+
+@Observable
+final class CircadianPaletteMonitor {
+    static let shared = CircadianPaletteMonitor()
+
+    private(set) var isEvening = Color.isEvening()
+    @ObservationIgnored private var boundaryTimer: Timer?
+
+    private init() {
+        scheduleNextBoundary()
+    }
+
+    deinit {
+        boundaryTimer?.invalidate()
+    }
+
+    func refresh() {
+        isEvening = Color.isEvening()
+        scheduleNextBoundary()
+    }
+
+    private func scheduleNextBoundary() {
+        boundaryTimer?.invalidate()
+
+        let calendar = Calendar.current
+        let nextBoundaryHour = isEvening ? 7 : 21
+        guard let boundary = calendar.nextDate(
+            after: Date(),
+            matching: DateComponents(hour: nextBoundaryHour, minute: 0, second: 0),
+            matchingPolicy: .nextTime
+        ) else { return }
+
+        let timer = Timer(fire: boundary, interval: 0, repeats: false) { [weak self] _ in
+            Task { @MainActor in
+                self?.refresh()
+            }
+        }
+        boundaryTimer = timer
+        RunLoop.main.add(timer, forMode: .common)
+    }
+}
 
 // MARK: - Color Tokens
 
 extension Color {
+    static func isEvening(at date: Date = Date()) -> Bool {
+        let hour = Calendar.current.component(.hour, from: date)
+        return hour >= 21 || hour < 7
+    }
+
+    private static var isEveningHour: Bool {
+        CircadianPaletteMonitor.shared.isEvening
+    }
+
     // Brand
-    static let brand         = Color(light: "#0891B2", dark: "#22D3EE")
-    static let brandAction   = Color(light: "#059669", dark: "#34D399")
+    static var brand: Color {
+        isEveningHour
+            ? Color(light: "#4E6697", dark: "#8FA3D2")
+            : Color(light: "#0891B2", dark: "#22D3EE")
+    }
+    static var brandAction: Color {
+        isEveningHour
+            ? Color(light: "#3A725D", dark: "#60A786")
+            : Color(light: "#059669", dark: "#34D399")
+    }
     static let brandMid      = Color(light: "#0E7490", dark: "#67E8F9")
     static let onAction      = Color(light: "#001B12", dark: "#052E16")
 
     // Surface
-    static let appBackground = Color(light: "#ECFEFF", dark: "#07191D")
-    static let cardSurface   = Color(light: "#FFFFFF", dark: "#102A30")
+    static var appBackground: Color {
+        isEveningHour
+            ? Color(light: "#F5F0EC", dark: "#081012")
+            : Color(light: "#ECFEFF", dark: "#07191D")
+    }
+    static var cardSurface: Color {
+        isEveningHour
+            ? Color(light: "#FCFAF7", dark: "#0E1A1D")
+            : Color(light: "#FFFFFF", dark: "#102A30")
+    }
 
     // Semantic
     static let seError       = Color(light: "#B91C1C", dark: "#FCA5A5")
@@ -20,13 +87,21 @@ extension Color {
     static let seNeutral     = Color(light: "#64748B", dark: "#94A3B8")
 
     // Containers
-    static let primaryContainer   = Color(light: "#CFFAFE", dark: "#164E63")
+    static var primaryContainer: Color {
+        isEveningHour
+            ? Color(light: "#EADFD5", dark: "#182C31")
+            : Color(light: "#CFFAFE", dark: "#164E63")
+    }
     static let secondaryContainer = Color(light: "#D1FAE5", dark: "#064E3B")
     static let errorContainer     = Color(light: "#FEE2E2", dark: "#4C1616")
     static let warningContainer   = Color(light: "#FEF3C7", dark: "#4A2C08")
 
     // Text on appBackground (17:1 – WCAG AAA)
-    static let onSurface = Color(light: "#0C1A1F", dark: "#ECFEFF")
+    static var onSurface: Color {
+        isEveningHour
+            ? Color(light: "#1F150C", dark: "#EADFD5")
+            : Color(light: "#0C1A1F", dark: "#ECFEFF")
+    }
 
     private init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))

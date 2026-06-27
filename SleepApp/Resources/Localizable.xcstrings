@@ -1,6 +1,156 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "building drive" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠圧を高めている段階"
+          }
+        }
+      }
+    },
+    "Consolidating Sleep Window" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間帯を整える"
+          }
+        }
+      }
+    },
+    "Expanding Sleep Opportunity" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠機会を広げる"
+          }
+        }
+      }
+    },
+    "healthy range" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康的な範囲"
+          }
+        }
+      }
+    },
+    "highly efficient" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠効率が非常に高い"
+          }
+        }
+      }
+    },
+    "Maintaining Sleep Schedule" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠スケジュールを維持"
+          }
+        }
+      }
+    },
+    "Safety Stability Hold" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全のため現状を維持"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.minimum_floor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sleep window is consolidated to its safe clinical limit. Let's focus on consistency this week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間は臨床上安全な最短時間に達しています。今週は一貫したスケジュールを意識しましょう。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.safety_hold" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Safety first: We've locked your schedule to keep you alert and safe during the day."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全を最優先し、日中の覚醒と安全を保つため、今週のスケジュールは変更しません。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.se_between_85_90" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sleep efficiency was %@%%. Keep this schedule consistent to lock in your sleep drive."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠効率は%@％でした。睡眠圧を定着させるため、このスケジュールを続けましょう。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.se_ge_90" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excellent work. Your sleep efficiency was %@%%. We are adding 15 minutes of sleep opportunity this week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よくできました。睡眠効率は%@％でした。今週は睡眠時間を15分延長します。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.se_lt_85" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your average sleep efficiency was %@%%. We are focusing your sleep window by 15 minutes to strengthen your sleep drive and reduce time awake in bed."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均睡眠効率は%@％でした。睡眠圧を高め、ベッドで目覚めている時間を減らすため、睡眠時間を15分短縮します。"
+          }
+        }
+      }
+    },
     "4 questions about conditions requiring supervision" : {
       "localizations" : {
         "ja" : {
