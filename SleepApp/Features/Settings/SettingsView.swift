@@ -34,13 +34,13 @@ struct SettingsView: View {
             .onChange(of: reminderTime) { _, newTime in
                 updateReminderTime(from: newTime)
             }
-            .alert("Retake Health Screening", isPresented: $showDeleteConfirmation) {
+            .alert("Retake Safety Self-Assessment", isPresented: $showDeleteConfirmation) {
                 Button("Retake", role: .destructive) {
                     retakeScreening()
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Retaking the screening will reset your sleep therapy parameters. Your sleep logs will be preserved. Continue?")
+                Text("Retaking the self-assessment will reset your sleep schedule parameters. Your sleep logs will be preserved. Continue?")
             }
         }
     }
@@ -112,18 +112,18 @@ struct SettingsView: View {
     
     private var screeningCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Health Screening")
+            Text("Safety Self-Assessment")
                 .sectionLabelStyle()
             Divider()
-            
-            Text("Your screening data helps verify if CBT-I is safe for you and determines your therapy bounds.")
+
+            Text("Your answers determine whether the app offers schedule conditioning or stays in diary-only mode. This self-check is for personal use and does not provide medical clearance.")
                 .font(.roundedFootnote())
                 .foregroundStyle(Color.seNeutral)
-            
+
             Button(role: .destructive) {
                 showDeleteConfirmation = true
             } label: {
-                Text("Retake Health Screening")
+                Text("Retake Safety Self-Assessment")
                     .font(.roundedLabel())
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -186,9 +186,9 @@ struct SettingsView: View {
     
     private func retakeScreening() {
         do {
-            try storage.clearClinicalProfile()
+            try storage.resetSafetyAssessment()
         } catch {
-            print("Failed to delete clinical profile: \(error)")
+            print("Failed to reset screening: \(error)")
         }
     }
     
@@ -198,7 +198,7 @@ struct SettingsView: View {
                 .sectionLabelStyle()
             Divider()
             
-            Text("Export your sleep logs as a CSV file to share with your physician or sleep specialist.")
+            Text("Export your sleep logs as a CSV file to share with your healthcare provider or sleep specialist.")
                 .font(.roundedFootnote())
                 .foregroundStyle(Color.seNeutral)
                 .lineLimit(nil)

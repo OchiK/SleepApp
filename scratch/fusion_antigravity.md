@@ -1,66 +1,112 @@
-# Antigravity UI/UX Audit Plan: SleepApp
+# Antigravity Analysis & Implementation Plan: Liability Mitigation & De-Medicalization
 
-This audit examines the Sleep App codebase under the lens of **human psychology (habit formation, sleep anxiety, reactance)**, **cognition (reducing interaction friction, memory load)**, and **affect (calming emotional design, building clinical trust)**.
-
----
-
-## 1. Onboarding & Screening (`ScreeningView.swift`)
-
-### A. Cognitive Friction & Visual Fatigue (The "Checklist" Problem)
-* **Current State:** The screening screen lists 12 questions (`STOP-BANG` + 4 Health Warnings) as list-style diagnostic cards with toggles on a single scrolling page. 
-* **Friction Analysis:** 
-  - **Decision Fatigue:** Presenting all 12 toggles simultaneously triggers cognitive overload. Insomniac users seeking relief want instant value; a long medical intake form at first launch creates a high bounce rate.
-  - **Text Density:** Each card displays a question and a multi-line clinical explanation in caption text, forcing the user to read over 300 words before pressing the CTA.
-* **Proposed UX Audit Changes:**
-  - **Progressive Disclosure:** Chunk the onboarding into a 3-step wizard layout (Step 1: Sleep Apnea Risks; Step 2: Health Warnings; Step 3: Confirmation).
-  - **Explain the "Why" (Affect & Trust):** Keep clinical notes hidden behind a small info icon `(i)` or expand them dynamically only when a user taps a question. This reduces visual noise while maintaining clinical transparency.
-  - **Dynamic HealthKit Autofill:** For BANG metrics (Age, Sex assigned at birth, BMI), check if we can query HealthKit immediately during onboarding rather than asking the user to manually compute or select them.
+## 1. Legal Rationale & Strategy (Lawyer Persona)
+To shield the developer from potential medical malpractice and regulatory liability (e.g., FDA/PMDA Software as a Medical Device classifications or unlicensed medical practice):
+- **General Wellness Exception**: We must pivot user-facing communications from a clinical, therapeutic framing ("therapy", "treatment", "CBT-I therapy") to a lifestyle/wellness conditioning framing ("sleep schedule program", "behavioral conditioning", "personal sleep parameters").
+- **Informational Purpose Only**: Explicitly state that the app is an educational tool. The screening questionnaire is not a diagnostic tool, but an safety-exclusion checklist based on common safety thresholds.
+- **Academic Credibility**: Retaining formal citations (academic papers, clinical practice guidelines) in the lesson references anchors the science-backed credibility of the program without marketing the software itself as a clinical treatment.
 
 ---
 
-## 2. Daily Logging (`DiaryEntryView.swift` & `SleepDialView.swift`)
+## 2. Specific Code Modifications
 
-### A. Motor and Input Friction (The Sleep Dial Interaction)
-* **Current State:** The user drags a Moon handle (bedtime) and a Sun handle (wake time) on a 24h circular track. Inside the wedge, the canvas draws SOL (Sleep Onset Latency) and WASO (Wake After Sleep Onset) as gaps. However, to input SOL and WASO, the user must scroll down to adjust two separate horizontal sliders.
-* **Friction Analysis:**
-  - **Disconnected Mental Model:** The dial displays SOL and WASO visually, but the inputs are disconnected from the canvas. The user must touch multiple, disparate controls to log one night of sleep.
-  - **Groggy Usability:** In the morning, users have high sleep inertia (grogginess). Dragging fine handles on a circular track requires high motor precision, which can be frustrating.
-* **Proposed UX Audit Changes:**
-  - **Unified Dial Interaction:** Allow users to adjust SOL and WASO by dragging segment boundaries directly on the circular dial canvas, rather than scrolling down to adjust separate sliders.
-  - **Haptic Detents:** Implement iOS system haptics (`UIImpactFeedbackGenerator(style: .light)`) as the handles pass hour ticks, creating a premium, tactile physical feel that reduces reliance on visual precision.
-  - **Default Smart Defaults:** Auto-fill the dial with the user's active sleep window schedule. This lets them simply tap "Save Entry" if they slept on schedule, reducing daily interaction to a single tap.
+### Component A: Onboarding Screening & Warnings
+We will rephrase all clinical and therapeutic terms in the onboarding wizard.
 
-### B. Sleep Performance Anxiety (Affect & Stress Management)
-* **Current State:** The dashboard and logging view display Sleep Efficiency (SE%) with semantic colors (Green for >= 90%, Amber for 85–89%, Red for < 85%) and labels like `↓ Compress` or `→ Hold`.
-* **Psychological Analysis:**
-  - **Anxiety Loop:** Insomnia is heavily driven by sleep effort and anxiety. Showing a sleep-deprived user a **Red 76% Sleep Efficiency** score with a downward arrow acts as a visual penalty, exacerbating bed-associated anxiety.
-  - **Loss Aversion:** Framing a lower score as a "failure" makes the daily logging habit feel punitive.
-* **Proposed UX Audit Changes:**
-  - **Refined Nomenclature:** Rename "↓ Compress" to "Consolidating Sleep" or "Sleep Training Mode." Rename "Sleep Efficiency" to a positive term like "Sleep Consolidation Ratio" or "Sleep Restorative Window."
-  - **Tonal Color Palette:** Eliminate harsh red alert colors for low sleep efficiency on the main dashboard. Instead, use soft, calming, non-judgmental monochromatic tones (e.g., deep space teal to amber) that indicate "focus" rather than "failure."
+#### `SleepApp/Features/Onboarding/ScreeningView.swift`
+- **Line 104**:
+  - *Current*: `Text("Let's customize your therapy.")`
+  - *Change*: `Text("Let's personalize your sleep schedule.")`
+- **Line 107**:
+  - *Current*: `Text("A few brief clinical questions help set safe, effective therapy parameters. Your answers are stored only on this device and stay completely private.")`
+  - *Change*: `Text("A few brief self-assessment questions help set safe, personalized sleep parameters. Your answers are stored only on this device and stay completely private.")`
+- **Line 187**:
+  - *Current*: `Text("8 validated indicators for obstructive sleep apnea risk.")`
+  - *Change*: `Text("8 validated indicators to ensure schedule adjustments are appropriate.")` (Avoid making the screening look like an active medical diagnosis for sleep apnea).
+- **Line 272**:
+  - *Current*: `Text("These conditions require medical supervision during sleep restriction.")`
+  - *Change*: `Text("These conditions require medical advice before altering your sleep schedule.")`
+
+#### `SleepApp/Features/Common/DesignSystem.swift`
+- **Line 222** (Inside `PhysicianAlertCard`):
+  - *Current*: `Text("Your screening identified a condition that may need medical supervision during sleep restriction therapy.")`
+  - *Change*: `Text("Your responses suggest you should consult a doctor before adjusting your sleep schedule.")`
+- **Line 219**:
+  - *Current*: `Text("Physician Consultation Required")`
+  - *Change*: `Text("Physician Advice Recommended")`
+
+#### `SleepApp/Features/Settings/SettingsView.swift`
+- **Line 43**:
+  - *Current*: `Text("Retaking the screening will reset your sleep therapy parameters. Your sleep logs will be preserved. Continue?")`
+  - *Change*: `Text("Retaking the screening will reset your personalized sleep parameters. Your sleep logs will be preserved. Continue?")`
+- **Line 119**:
+  - *Current*: `Text("Your screening data helps verify if CBT-I is safe for you and determines your therapy bounds.")`
+  - *Change*: `Text("Your answers help verify if sleep schedule conditioning is safe for you and determine your schedule parameters.")`
 
 ---
 
-## 3. Weekly Review & Sleep Titration (`WeeklyReviewView.swift` & `CBTIEngine.swift`)
+### Component B: Educational Lessons (`CBTILesson.swift`)
+Reframer curriculum paragraphs to substitute medical terminology while leaving the citations untouched.
 
-### A. Psychological Reactance (The Frustration of Bed Restriction)
-* **Current State:** If a user has a weekly sleep efficiency under 85%, the titration engine compresses their sleep window by 15 minutes.
-* **Psychological Analysis:**
-  - **Reactance Theory:** Being told they are allowed *less* sleep is highly counterintuitive and frustrating to a tired user, leading to a high risk of app abandonment.
-  - **Adherence Failure:** If they feel restricted, they are likely to ignore the app's schedule and log false data to get their time back.
-* **Proposed UX Audit Changes:**
-  - **Psychoeducational Reframing:** Introduce an interactive transition view before showing the new compressed schedule. This view must explain that a shorter window is a temporary "sleep vaccine" designed to build up their "sleep drive," making sleep deeper and faster.
-  - **Empowerment Choice:** Instead of automatically enforcing the compressed schedule, present it as a clinical recommendation with an interactive toggle: "Accept Clinical Recommendation" vs "Maintain Current Schedule (Extend Trial by 3 Days)." This gives the user agency, reducing reactance.
-  - **Celebrate Safety Holds:** When a safety hold is active (e.g., because they marked "felt unsafe due to sleepiness"), present it as a protective measure: *"Safety First: We've locked your schedule to keep you alert and safe during the day. Let's focus on stability this week."*
+#### `SleepApp/Domain/Treatment/CBTILesson.swift`
+- **Lesson 1 Paragraph 2**:
+  - *Current*: `"...CBT-I uses a consistent schedule and, when appropriate, a limited sleep window..."`
+  - *Change*: `"...Behavioral sleep conditioning uses a consistent schedule and, when appropriate, a limited sleep window..."`
+- **Lesson 1 Paragraph 3**:
+  - *Current*: `"...Tiredness does not prove that treatment is working. Report severe sleepiness..."`
+  - *Change*: `"...Tiredness does not prove that the routine is working. Report severe sleepiness..."`
+- **Lesson 1 Tips**:
+  - *Current*: `"Avoid naps unless your clinician recommends one for safety."`
+  - *Change*: `"Avoid naps unless recommended for safety or by a healthcare professional."`
+- **Lesson 2 Paragraph 1**:
+  - *Current*: `"...Stimulus control is an evidence-based CBT-I technique that rebuilds the connection..."`
+  - *Change*: `"...Stimulus control is an evidence-based conditioning technique that rebuilds the connection..."`
+- **Lesson 2 Paragraph 3**:
+  - *Current*: `"...discuss any difficulty with your clinician."`
+  - *Change*: `"...discuss any difficulty with your doctor."`
+- **Lesson 3 Paragraph 1**:
+  - *Current*: `"Sleep restriction therapy is one component of CBT-I. It temporarily limits time..."`
+  - *Change*: `"Sleep window compression is a behavioral conditioning technique. It temporarily limits time..."`
+- **Lesson 3 Paragraph 3**:
+  - *Current*: `"Treatment may need to be paused..."`
+  - *Change*: `"The schedule adjustments may need to be paused..."`
+- **Lesson 3 Tips**:
+  - *Current*: `"Do not lengthen or shorten your sleep window on your own."`
+  - *Change*: `"Follow the schedule adjustments gradually for best results."` (Soften "prescribed" and restrictive commands).
+- **Lesson 4 Paragraph 1**:
+  - *Current*: `"...stimulus control and sleep restriction therapy."`
+  - *Change*: `"...stimulus control and sleep schedule conditioning."`
+- **Lesson 4 Paragraph 3**:
+  - *Current*: `"...unless your clinician changes it for safety..."`
+  - *Change*: `"...unless advised by a doctor for safety..."`
+- **Lesson 5 Paragraph 1**:
+  - *Current*: `"...especially early in treatment... sleepiness does not prove that the treatment is succeeding."`
+  - *Change*: `"...especially early in the program... sleepiness does not prove that the routine is succeeding."`
+- **Lesson 5 Paragraph 2**:
+  - *Current*: `"...contact your clinician so the plan can be adjusted."`
+  - *Change*: `"...consult a doctor to ensure this program is appropriate for you."`
+
+*Note: Citations referencing Edinger (2021), Kyle (2014), Bootzin (1972), VA/DoD guidelines are left fully intact.*
 
 ---
 
-## 4. Visual Design & Circadian Affect (`DesignSystem.swift` & `DESIGN.md`)
+### Component C: AI Prompt Generation
+Rephrase instructions to the external or internal AI to prevent it from adopting a medical/clinical persona in its explanations.
 
-### A. Light Emission & Winding Down
-* **Current State:** The app uses cool primary cyan (`#0891B2` / `#0EA5E9`) and surface tints.
-* **Affect & Circadian Science Analysis:**
-  - **Blue-Light Stimulus:** Cool cyan and teal tones are highly energizing because they mimic daylight, which suppresses melatonin. Logging sleep on a bright cyan screen right before lights-out interferes with sleep onset.
-* **Proposed UX Audit Changes:**
-  - **"Circadian Wind-Down" Mode:** Transition the UI automatically to an ultra-warm amber/red theme (melatonin-friendly, zero cool hues) when the current time is within 2 hours of their scheduled bedtime.
-  - **Dimmer Surface Cards:** In Dark Mode, reduce the background card opacity and contrast further so that the screen emits minimal light in a dark bedroom.
+#### `SleepApp/Domain/Treatment/AIPromptGenerator.swift`
+- **English Prompt**:
+  - Change `"expert sleep coach and clinical AI trained in Cognitive Behavioral Therapy for Insomnia (CBT-I)"` to `"educational sleep coach trained in evidence-based sleep conditioning techniques."`
+  - Change `"Therapy: CBT-I (Cognitive Behavioral Therapy for Insomnia..."` to `"Method: Sleep window compression and stimulus control based on behavioral sleep science..."`
+  - Change `"- Potential Sleep Apnea (Breathing Issue) Risk: ..."` (Keep the description but remove "clinical parameters").
+- **Japanese Prompt**:
+  - Change `"あなたは不眠症の認知行動療法（CBT-I）を専門とする睡眠コーチであり、優秀なAIです。"` to `"あなたは睡眠記録の振り返りと行動習慣化をサポートする、優秀な睡眠コーチAIです。"`
+  - Change `"治療法: CBT-I（不眠症に対する認知行動療法。..."` to `"手法: 睡眠記録に基づく就寝パターンの習慣化（行動科学的なアプローチ。..."`
+
+---
+
+### Component D: Localization Catalogs (`Localizable.xcstrings`)
+Update the translations for updated keys to ensure that Japanese users are not exposed to medical/clinical words:
+- "治療" (therapy/treatment) -> "睡眠コンディショニング" (sleep conditioning) or "プログラム" (program).
+- "臨床的" (clinical) -> "セルフチェック" (self-check) or "事前確認" (pre-check).
+- "治療パラメータ" -> "睡眠スケジュール設定".
+- "CBT-I (認知行動療法)" -> "行動科学的アプローチ" or "睡眠の習慣化手法".

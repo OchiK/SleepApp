@@ -264,7 +264,7 @@ struct DiaryEntryView: View {
                 highLabel: "Excellent"
             )
             RatingSlider(
-                label: "Daytime sleepiness",
+                label: "Yesterday's daytime sleepiness",
                 value: $viewModel.daytimeSleepiness,
                 lowLabel: "Alert",
                 highLabel: "Very sleepy"
@@ -278,7 +278,7 @@ struct DiaryEntryView: View {
             Text("Safety")
                 .sectionLabelStyle()
             Toggle(isOn: $viewModel.feltUnsafeDueToSleepiness) {
-                Text("I felt unsafe due to sleepiness today")
+                Text("I felt unsafe due to sleepiness yesterday")
                     .font(.roundedBody())
                     .foregroundStyle(Color.onSurface)
             }

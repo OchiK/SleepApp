@@ -33,6 +33,10 @@ struct WeeklyReviewView: View {
     }
 
     private var clinicalProfile: ClinicalProfile? { profiles.first }
+    private var isTrackingOnly: Bool {
+        guard let p = clinicalProfile else { return false }
+        return p.isHighOSARisk || p.contraindicationsFlagged
+    }
     private var priorWindow: Int { activePlans.first?.windowMinutes ?? 420 }
     private var fixedWakeMinuteOfDay: Int { activePlans.first?.fixedWakeMinuteOfDay ?? 360 }
     private var eligibleNightCount: Int {
@@ -44,7 +48,9 @@ struct WeeklyReviewView: View {
             ZStack {
                 Color.appBackground.ignoresSafeArea()
                 Group {
-                    if viewModel.isCalculating {
+                    if isTrackingOnly {
+                        trackingOnlyView
+                    } else if viewModel.isCalculating {
                         ProgressView("Calculating…")
                             .tint(Color.brand)
                     } else if let result = viewModel.titrationResult {
@@ -71,6 +77,33 @@ struct WeeklyReviewView: View {
             systemImage: "moon.zzz",
             description: Text(LocalizedStringKey("Log at least 4 nights to receive your first recommendation."))
         )
+    }
+
+    private var trackingOnlyView: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("Schedule Conditioning Disabled", systemImage: "exclamationmark.triangle.fill")
+                        .font(.roundedLabel())
+                        .foregroundStyle(Color.seWarning)
+                    Text("Based on your safety self-check, automated sleep schedule conditioning is not available. You can still use the sleep diary and the self-help lessons in Sleep School.")
+                        .font(.roundedSubhead())
+                        .foregroundStyle(Color.onSurface.opacity(0.75))
+                    Text("Consult a healthcare provider to discuss whether a supervised sleep conditioning program is right for you.")
+                        .font(.roundedFootnote())
+                        .foregroundStyle(Color.seNeutral)
+                }
+                .padding(16)
+                .background(Color.warningContainer)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color.seWarning.opacity(0.35), lineWidth: 1)
+                )
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 32)
+        }
     }
 
     @ViewBuilder
@@ -382,7 +415,7 @@ struct ActionCard: View {
         case "hit_minimum_floor":
             return String(
                 localized: "weekly_review.reason.minimum_floor",
-                defaultValue: "Your sleep window is consolidated to its safe clinical limit. Let's focus on consistency this week."
+                defaultValue: "Your sleep window has reached its safe minimum. Let's focus on consistency this week."
             )
         case "needs_4_nights":
             return String(localized: "Needs 4 nights of data")
@@ -428,7 +461,7 @@ struct SafetyHoldCard: View {
             Label("Safety Pause Active", systemImage: "exclamationmark.triangle.fill")
                 .font(.roundedLabel())
                 .foregroundStyle(Color.seError)
-            Text("Your sleep time will not change this week. You reported feeling unsafe due to sleepiness, or a health warning was detected. Please consult your doctor before continuing to reduce your sleep.")
+            Text("Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or a safety flag was detected. Please consult a healthcare provider before continuing to adjust your sleep schedule.")
                 .font(.roundedSubhead())
                 .foregroundStyle(Color.onSurface.opacity(0.75))
         }

@@ -1,299 +1,287 @@
-# Claude: Sleep App UI/UX Audit — Zero Friction & Sustainable Engagement
+# Claude Response: De-medicalize Sleep App — Liability Reduction
 
-## Executive Summary
+## Legal Strategy Summary
 
-After reading all nine core files, I found the design system and engineering are solid. The palette is coherent, the CBTI engine is clinically correct, and the component library is consistent. The friction and anxiety risks are concentrated in three specific areas: (1) the flat-form onboarding that front-loads clinical terminology, (2) two color choices in DiaryEntryView that inadvertently signal distress during normal logging, and (3) the absence of emotionally-framed copy between CBTIEngine's machine-readable reason codes and whatever WeeklyReviewView will display. Below is the full audit, ordered by impact.
+**Core principle:** Keep all clinical credibility via academic citations; strip medical framing only from user-visible copy. Internal Swift type names (`ClinicalProfile`, `CBTILesson`, `CBTIEngine`) stay unchanged — they are invisible to users and renaming them across `project.pbxproj` carries breakage risk with no legal benefit.
+
+**Terminology map:**
+| Remove | Replace with |
+|--------|-------------|
+| therapy / treatment | program / conditioning |
+| clinical | evidence-based / safety |
+| prescribed | scheduled |
+| clinician | healthcare provider |
+| my doctor | a healthcare provider |
+| screening (for conditions) | self-assessment |
+| 治療 / 療法 | プログラム / コンディショニング |
+| 診断 | セルフチェック |
+| 医師の許可 | 医療機関へのご相談 |
 
 ---
 
-## 1. Onboarding & Screening (`ScreeningView.swift`)
+## 1. ScreeningView.swift
 
-### What's Working
-The `DiagnosticCard` component is well-designed. Icon + question + clinical note + toggle is a clean, accessible layout. The live risk gauge animating on scroll is satisfying. `PhysicianAlertCard` and `SafetyBannerView` are visually correct.
+### 1a. Add onboarding legal disclaimer card (welcome step)
 
-### Problems Found
-
-**P0 — Cognitive wall**: All 12 questions appear simultaneously on a single scrollable screen. A user encounters this at first launch, often already sleep-deprived and anxious about a new health intervention. The section label "STOP-BANG" and clinical notes referencing "pharyngeal soft tissue" and "OSA" are visible immediately, creating clinical distance before trust is established.
-
-**P1 — Live risk score anchors responses**: `riskScoreCard` renders while the user is still answering STOP-BANG questions. A user who scores 2/8 while filling in the form may see their gauge shift to "Intermediate" mid-entry, creating health anxiety and potentially biasing remaining answers.
-
-**P1 — Physician alert is a blocking system modal**: When `isHighOSARisk || hasContraindication`, pressing "Complete Screening" fires `.alert("Physician Consultation Recommended")` with a jarring "I understand — continue" button label. This is the worst moment to use a system alert — it feels like a legal disclaimer, not clinical guidance.
-
-**P2 — Navigation title**: "Initial Health Check" is clinical and formal. It sets an anxious, administrative tone before a single question is answered.
-
-### Recommendations
-
-**Convert to a 3-step wizard** (no new dependencies — just `@State private var step = 0` + `TabView` in non-swipeable mode or a manual step driver):
-
-```
-Step 1: Welcome
-        "A few quick questions"
-        moon.stars icon, 2-sentence warm framing, "Let's get started →"
-
-Step 2: Sleep Apnea Risk (8 STOP-BANG toggles)
-        No live risk gauge visible. Save riskScoreCard for Step 3.
-
-Step 3: Health Safety (4 contraindication toggles)
-        If any flag → skip system alert entirely. Show a dedicated
-        "Before you start" results screen (not a modal) with:
-        - "We noticed you flagged [X]. Many people with [X] complete
-           CBT-I successfully with their doctor's support."
-        - Soft CTA: "I'll mention this to my doctor" (saves profile, proceeds)
-        - Not a blocking wall — empathy first, safety second
-```
-
-**Progressive disclosure of clinical notes**: Collapse `clinicalNote` by default. Render a small `(i)` chip that expands inline on tap. This alone eliminates ~60% of the text density on the STOP-BANG card.
+Insert **before** the `screeningPreviewRow` card in `welcomeStep`, after the headline/subtitle block (after line 111). This is the highest-priority change — it is the first text users see before any questions:
 
 ```swift
-// DiagnosticCard — add collapsed state
-@State private var isExpanded = false
-
-// Replace fixed clinicalNote display with:
-if isExpanded {
-    Text(clinicalNote)
-        .font(.roundedCaption())
-        .foregroundStyle(Color.seNeutral)
-        .transition(.opacity.combined(with: .move(edge: .top)))
-}
-Button {
-    withAnimation(.spring(response: 0.3)) { isExpanded.toggle() }
-} label: {
-    Label(isExpanded ? "Less" : "Why does this matter?", systemImage: "info.circle")
-        .font(.roundedCaption().weight(.medium))
+// Educational disclaimer — must appear before screening begins
+VStack(alignment: .leading, spacing: 6) {
+    Label("Informational Use Only", systemImage: "info.circle.fill")
+        .font(.roundedLabel())
         .foregroundStyle(Color.brand)
+    Text("This app is for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before starting any program that alters your sleep schedule.")
+        .font(.roundedCaption())
+        .foregroundStyle(Color.onSurface.opacity(0.75))
 }
+.padding(14)
+.background(Color.primaryContainer.opacity(0.5))
+.clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 ```
 
-**Rename title**: `"Initial Health Check"` → `"About You"`.
+### 1b. String replacements in ScreeningView.swift
+
+| Line | Current | Replace with |
+|------|---------|-------------|
+| 104 | `"Let's customize your therapy."` | `"Let's set up your program."` |
+| 107–109 | `"A few brief clinical questions help set safe, effective therapy parameters. Your answers are stored only on this device and stay completely private."` | `"A few brief self-assessment questions help configure safe, effective program parameters. Your answers are stored only on this device and never shared."` |
+| 121 | `"Continue to Screening"` (button) | `"Begin Self-Assessment"` |
+| 117 | `"4 questions about conditions requiring supervision"` | `"4 questions about conditions where guidance is recommended"` |
+| 273 | `"These conditions require medical supervision during sleep restriction."` | `"These conditions may require medical guidance before starting a sleep schedule program."` |
+| 277 | clinicalNote: `"Sleep restriction can trigger manic episodes — physician supervision is required before starting."` | `"Sleep restriction can trigger manic episodes in some individuals. Medical guidance is strongly recommended before starting."` |
+| 278 | clinicalNote: `"Sleep deprivation lowers seizure threshold — CBT-I must be medically supervised."` | `"Sleep deprivation can lower the seizure threshold. Please consult a healthcare provider before starting this program."` |
+| 289 | `"Could not save your screening: \(message)"` | `"Could not save your self-assessment: \(message)"` |
+
+### 1c. Navigation titles — no change needed
+
+Step titles (`"About You"`, `"Breathing Risks"`, `"Health Warnings"`) are factual, non-clinical. They do not make medical claims.
 
 ---
 
-## 2. Daily Logging (`DiaryEntryView.swift` + `SleepDialView.swift`)
-
-### What's Working
-The circular dial is the strongest UX element in the app. 24h with midnight at top, moon/sun handles, arc-gap visualization of SOL/WASO — this is genuinely distinctive design that rewards the user's effort with a beautiful visual summary of their night. The `JournalDatePicker` sheet pattern is clean.
-
-### Problems Found
-
-**P0 — MinuteSlider uses warning amber as default tint**
+## 2. DesignSystem.swift — PhysicianAlertCard (lines 219–224)
 
 ```swift
-// DiaryEntryView.swift line 479
-.tint(Color.seWarning)   // amber on every slider, always
+// Before
+Text("Physician Consultation Required")
+Text("Your screening identified a condition that may need medical supervision during sleep restriction therapy.")
+
+// After
+Text("Healthcare Provider Consultation Recommended")
+Text("Your self-assessment identified a condition where medical guidance is recommended before starting a sleep schedule program.")
 ```
-
-The SOL and WASO sliders are permanently amber. Every interaction signals "warning" even when the values are clinically normal (SOL ≤30 min, WASO ≤30 min are unremarkable). This is the single highest-impact change in the codebase — amber should only activate above clinical thresholds.
-
-Fix in `MinuteSlider`:
-```swift
-struct MinuteSlider: View {
-    let label: LocalizedStringKey
-    @Binding var value: Int
-    let range: ClosedRange<Int>
-    var warningThreshold: Int = Int.max   // callers set threshold
-
-    private var sliderTint: Color {
-        value > warningThreshold ? Color.seWarning : Color.brand
-    }
-
-    var body: some View {
-        // ...existing body...
-        Slider(...)
-            .tint(sliderTint)
-    }
-}
-```
-
-In `DiaryEntryView`, call with thresholds:
-```swift
-MinuteSlider(label: "Time to fall asleep",
-             value: $viewModel.sleepOnsetLatencyMinutes,
-             range: 0...180,
-             warningThreshold: 30)
-
-MinuteSlider(label: "Awake during the night",
-             value: $viewModel.wakeAfterSleepOnsetMinutes,
-             range: 0...300,
-             warningThreshold: 45)
-```
-
-**P1 — Save confirmation is a modal requiring a tap**: `alert("Entry Saved")` + "OK" dismissal is friction at the exact moment the user wants to close the app and go back to sleep. Replace with a transient overlay:
-
-```swift
-// Replace showSavedAlert alert with a ZStack overlay in formContent:
-if showSavedAlert {
-    VStack(spacing: 8) {
-        Image(systemName: "checkmark.circle.fill")
-            .foregroundStyle(Color.brandAction)
-            .font(.system(size: 52))
-        Text("Logged")
-            .font(.serifTitle2())
-            .foregroundStyle(Color.onSurface)
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(Color.appBackground.opacity(0.92))
-    .transition(.opacity)
-    .onAppear {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            withAnimation { showSavedAlert = false }
-            resetForm()
-        }
-    }
-}
-```
-
-**P1 — Safety card creates daily deficit signaling**: The toggle "I felt unsafe due to sleepiness today" is the right data to collect, but seeing it every single day normalizes the question as something to be worried about. The common case (no safety concern) forces the user to consciously register and dismiss a risk question on every log.
-
-Recommendation: Move the safety toggle to an expandable "Anything else?" disclosure section at the bottom, collapsed by default. The rare case that needs it is still accessible; the common case doesn't encounter it.
-
-```swift
-// Replace safetyCard and notesCard with:
-@State private var showExtras = false
-
-// In formContent VStack, after ratingsCard:
-notesCard
-Button {
-    withAnimation(.spring(response: 0.3)) { showExtras.toggle() }
-} label: {
-    Label(showExtras ? "Less" : "Anything else to note?",
-          systemImage: showExtras ? "chevron.up" : "chevron.down")
-        .font(.roundedCaption().weight(.medium))
-        .foregroundStyle(Color.seNeutral)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-}
-if showExtras {
-    safetyCard
-        .transition(.opacity.combined(with: .move(edge: .top)))
-}
-```
-
-**P2 — HealthKit auto-fill is a manual button**: Currently `healthKitButton` requires a tap to populate the form. If HealthKit permission is already granted, auto-fill should trigger on view appear with a brief shimmer state. The button becomes a "Refresh from Health" option shown after initial auto-fill runs.
-
-**P2 — WASO gap is always centered**: In `DialCanvas`, WASO is placed at the midpoint of the sleep window (`mid = (asleepStart + endDeg) / 2`). Real wake episodes typically occur in the latter third of sleep (REM-heavy, cortisol rise). A centered gap may feel inaccurate to users with early-morning awakening, which is the most common insomnia presentation. Consider placing the gap at 65–70% of the window instead of 50%.
-
-**P3 — Haptic feedback on dial snap**: Add `UIImpactFeedbackGenerator(style: .light).impactOccurred()` inside `snap(binding:to:diameter:)` when `totalMinutes` changes. Zero visual cost, high tactile satisfaction that confirms accuracy.
 
 ---
 
-## 3. Weekly Review & Titration (`CBTIEngine.swift` + WeeklyReviewView)
+## 3. SettingsView.swift
 
-### What's Working
-The engine logic is clinically correct. Tiered SE thresholds (≥90% expand, 85–89% hold, <85% compress), minimum floor enforcement, and the safety hold hierarchy are all standard CBT-I protocol. The `TitrationResult` struct is clean and expressive.
-
-### Problems Found
-
-**P0 — Reason codes are machine strings exposed to UX**: `reasonCode` values are `"se_lt_85"`, `"se_ge_90"`, `"safety_contraindication_or_sleepiness"`, `"needs_4_nights"`. These are internal identifiers. If `WeeklyReviewView` ever renders `result.reasonCode` directly, this is a critical UX bug. The audit flags this as a structural risk requiring a copy layer before any review screen is built.
-
-**P1 — `compress` framing will feel punishing without intentional copy**: Even with friendly wrapper text, the concept of "your sleep window was reduced" feels like a setback. The entire weekly review UX must be built around the principle that any action — including compression — is evidence the therapy is working correctly.
-
-**P1 — `hold` is the least motivating outcome**: 85–89% SE is the "gray zone" where the user is working hard but not earning a visible reward. This zone needs the most motivating copy — it's not a failure, it's the consolidation phase.
-
-**P2 — `insufficientData` has no recovery pathway**: The engine returns this when fewer than 4 valid nights are logged. The UX must show not just the failure state but a concrete progress indicator.
-
-### Recommendations
-
-**Add a `userFacingCopy` computed layer** — either a static mapping on `TitrationAction` or resolved in `WeeklyReviewView`. Never expose `reasonCode` in UI. Suggested copy:
-
-| Action | Headline | Body |
-|---|---|---|
-| `expand` | "Your sleep is growing" | "Your efficiency this week was [SE]%. We're adding 15 minutes to your sleep window. Keep going." |
-| `hold` | "You're in the right zone" | "Your efficiency was [SE]% — right where we want it. Stay consistent this week." |
-| `compress` | "Sharpening your sleep" | "Your efficiency was [SE]%. We're focusing your window to build stronger sleep pressure. This is the therapy working." |
-| `safetyHold` | "Taking it easy this week" | "Your schedule stays the same while we make sure you're comfortable and safe." |
-| `insufficientData` | "Almost there" | "Log [N] more nights this week to unlock your next adjustment. You've logged [logged]/4." |
-
-**Use a visual metaphor, not a bar chart**: A simple moon-phase graphic — fuller for `expand`, steady for `hold`, slightly trimmed for `compress` — gives the user an emotional read before they read any copy. The actual window time change (+15 or -15 min) is secondary information, not the headline.
-
-**Never lead with SE% in WeeklyReviewView**: "Your average sleep efficiency was 82%" as a headline activates clinical self-monitoring anxiety. Lead with the outcome ("Your sleep is sharpening"), then show the data as supporting evidence: "Sleep efficiency: 82% → building."
+| Location | Current | Replace with |
+|----------|---------|-------------|
+| Alert title (line 37) | `"Retake Health Screening"` | `"Retake Safety Self-Assessment"` |
+| Alert message (lines 42–44) | `"Retaking the screening will reset your sleep therapy parameters. Your sleep logs will be preserved. Continue?"` | `"Retaking the self-assessment will reset your sleep schedule parameters. Your sleep logs will be preserved. Continue?"` |
+| Section label (line 115) | `"Health Screening"` | `"Safety Self-Assessment"` |
+| Description (line 119) | `"Your screening data helps verify if CBT-I is safe for you and determines your therapy bounds."` | `"Your self-assessment helps determine whether this program is appropriate for you and guides your personal schedule parameters."` |
+| Button (line 127) | `"Retake Health Screening"` | `"Retake Safety Self-Assessment"` |
+| Export description (lines 201–202) | `"Export your sleep logs as a CSV file to share with your physician or sleep specialist."` | `"Export your sleep logs as a CSV file to share with your healthcare provider or sleep specialist."` |
 
 ---
 
-## 4. Visual Theme & Typography
+## 4. CBTILesson.swift
 
-### What's Working
-The design system is internally consistent. WCAG compliance is well-considered. Dark mode surface `#07191D` is excellent for bedtime — deep, non-stimulating. White cards on `#ECFEFF` create clean visual separation. `CardStyle` and `PrimaryButtonStyle` are correctly implemented.
+The academic citations in all `citation:` fields are **left unchanged** — they are the credibility layer the task requires to keep.
 
-### Problems Found
-
-**P1 — DESIGN.md and DesignSystem.swift conflict on display typography**
-
-- `DESIGN.md` lines 173–175 specify `"System Serif 34/700"` for `headline-display`, `headline-lg`, `headline-md`
-- `DesignSystem.swift` lines 70–72 implement `.system(.largeTitle, design: .rounded)` with an inline comment: "rounded — softer than serif, works in light and dark"
-
-The implementation made the right call. Rounded is more legible in dark mode and more consistent with the wellness aesthetic — serif would read as medical/academic. DESIGN.md needs updating to reflect the actual implementation. This is a documentation bug, not a code bug.
-
-**P1 — Cyan saturation may activate rather than calm at bedtime**: `#0891B2` (brand cyan) and the emerald CTA `#059669` are high-saturation, energetic colors. On a full-brightness display used at 10pm, these can feel alerting. The dark mode primary `#22D3EE` is even more saturated.
-
-Recommendation — add an evening mode token layer, applied only to `DiaryEntryView`:
+### lesson1 (lines 29–31 tips; line 26 para 3)
 
 ```swift
-// In DesignSystem.swift or a new EveningTokens.swift
-extension Color {
-    static var eveningPrimary: Color {
-        isEveningHour ? Color(light: "#6B7BB3", dark: "#8B8FCE") : .brand
+// Tips
+"Stay out of bed until your scheduled bedtime."           // was: "prescribed"
+"Avoid naps unless a healthcare provider recommends one for safety."   // was: "your clinician"
+"If sleepiness affects daily activities, contact a healthcare provider."  // was: "Report sleepiness..."
+
+// Paragraph 3
+// was: "Tiredness does not prove that treatment is working."
+"Tiredness does not prove that the program is working. Report severe sleepiness, and do not drive or perform hazardous tasks while drowsy."
+```
+
+### lesson2 (line 44–45 para 3)
+
+```swift
+// was: "...discuss any difficulty with your clinician."
+"These instructions must be adapted if getting out of bed creates a fall risk or mobility problem. If you use PAP therapy for sleep apnea, continue using it whenever you sleep and discuss any difficulty with your healthcare provider."
+```
+
+### lesson3 (line 60 para 1; line 62 para 3; line 65 tip 1)
+
+```swift
+// Paragraph 1
+// was: "Sleep restriction therapy is one component of CBT-I."
+"Sleep restriction — a key component of behavioral sleep science — temporarily limits time in bed so that it more closely matches the amount of sleep recorded in your diary."
+
+// Paragraph 3
+// was: "Treatment may need to be paused or adapted..."
+"The program may need to be paused or adapted for severe daytime sleepiness, bipolar disorder, uncontrolled seizures, fall risk, shift work, or unstable medical or mental health conditions."
+
+// Tip 1
+"Stick to your scheduled bedtime and wake time, even on weekends."   // was: "prescribed"
+```
+
+### lesson4 (line 78 para 1; line 80–81 para 3; line 85 tip 3)
+
+```swift
+// Paragraph 1
+// was: "A consistent wake time is a standard part of stimulus control and sleep restriction therapy."
+"A consistent wake time is a foundational element of behavioral sleep science, including stimulus control and sleep restriction methods."
+
+// Paragraph 3
+// was: "Keep the prescribed wake time unless your clinician changes it..."
+"Keep the scheduled wake time unless a healthcare provider changes it for safety, shift work, illness, or another medical reason."
+
+// Tip 3
+// was: "Ask your clinician before changing the schedule after a difficult night."
+"Consult a healthcare provider before changing the schedule after a difficult night."
+```
+
+### lesson5 (line 96 para 1; lines 97–98 para 2; line 103 tip 3)
+
+```swift
+// Paragraph 1
+// was: "...especially early in treatment."
+"Sleep restriction and stimulus control can cause a temporary increase in daytime sleepiness, especially early in the program."
+
+// Paragraph 2
+// was: "...contact your clinician so the plan can be adjusted."
+"If sleepiness becomes severe or interferes with safe daily activities, use the app's safety check and contact a healthcare provider so the schedule can be adjusted."
+
+// Tip 3
+// was: "Contact your clinician if sleepiness is severe or keeps getting worse."
+"Contact a healthcare provider if sleepiness is severe or keeps getting worse."
+```
+
+---
+
+## 5. AIPromptGenerator.swift
+
+### English prompt (generateEnglishPrompt)
+
+```swift
+// Line 18 — system role
+// was: "You are an expert sleep coach and clinical AI trained in Cognitive Behavioral Therapy for Insomnia (CBT-I).\n"
+"You are an expert behavioral sleep coach familiar with evidence-based sleep conditioning methods, including the principles of Cognitive Behavioral Therapy for Insomnia (CBT-I).\n"
+
+// Line 23 — profile label
+// was: "- Therapy: CBT-I (Cognitive Behavioral Therapy for Insomnia - aligning time in bed with actual sleep to build sleep drive)\n"
+"- Program: Behavioral sleep conditioning based on CBT-I science (aligning time in bed with actual sleep to build sleep pressure)\n"
+
+// Line 109 — analysis question 3
+// was: "...should I discuss adjusting my sleep opportunity window...with my doctor at my next review?\n"
+"3. Based on these trends, is there a case for adjusting my sleep opportunity window (expanding, compressing, or holding steady)?\n"
+```
+
+### Japanese prompt (generateJapanesePrompt)
+
+```swift
+// Line 117 — system role
+// was: "あなたは不眠症の認知行動療法（CBT-I）を専門とする睡眠コーチであり、優秀なAIです。\n"
+"あなたは行動科学に基づく睡眠コンディショニングに精通したスリープコーチです。CBT-I（不眠症に対する認知行動療法）の原則を含む、科学的根拠のある手法を深く理解しています。\n"
+
+// Line 121 — profile label
+// was: "- 治療法: CBT-I（不眠症に対する認知行動療法。ベッドに入っている時間を実際の睡眠時間に近づけることで、睡眠の効率を高めます）\n"
+"- プログラム: 行動科学に基づく睡眠コンディショニング（CBT-Iの科学的知見をベースに、就床時間を実際の睡眠時間に近づけることで眠りの質を高めます）\n"
+
+// Lines 207–208 — analysis question 3
+// was: "3. 次回の見直しに向けて...医師に相談すべき方向性について分かりやすく教えてください。\n"
+"3. これらの傾向をもとに、睡眠可能時間の延長・短縮・現状維持について、どのような方向性が考えられますか？\n"
+```
+
+---
+
+## 6. Localizable.xcstrings — Japanese values to update
+
+Update only the `value` field in the `ja` locale. English keys are lookup keys and must not be changed.
+
+| English key | Current JA value | Updated JA value |
+|-------------|-----------------|-----------------|
+| `"Let's customize your therapy."` | `"あなたに合った治療を設定しましょう。"` | `"あなたに合ったプログラムを設定しましょう。"` |
+| `"A few brief clinical questions help set safe, effective therapy parameters. Your answers are stored only on this device and stay completely private."` | `"安全で効果的な治療内容を設定するために、いくつかの簡単な質問にお答えください。回答はこのデバイス内にのみ保存され、外部には共有されません。"` | `"安全で効果的なプログラムを設定するために、いくつかの自己チェックの質問にお答えください。回答はこのデバイス内にのみ保存され、外部には共有されません。"` |
+| `"Let's make sure CBT-I is right for you."` | `"CBT-I（認知行動療法）がご自身に合っているか確認しましょう。"` | `"この睡眠コンディショニングプログラムがご自身に適しているか確認しましょう。"` |
+| `"A tighter window can temporarily increase sleepiness. Treatment may need to be paused or adapted for severe daytime sleepiness..."` | `"...治療の中断や調整が必要です。"` | `"...プログラムの一時停止や調整が必要です。"` |
+| `"A consistent wake time is a standard part of stimulus control and sleep restriction therapy. Getting up at the planned time every day reduces day-to-day changes in your sleep schedule."` | `"一定の起床時刻は、刺激制御法と睡眠制限療法の標準的な取り組みです。毎日決めた時刻に起きることで、日による睡眠スケジュールのずれを減らします。"` | `"一定の起床時刻は、行動科学に基づく睡眠コンディショニングの重要な要素です。毎日決めた時刻に起きることで、日による睡眠スケジュールのずれを減らします。"` |
+| `"After a poor night, sleeping late may make the next bedtime harder. Keep the prescribed wake time unless your clinician changes it..."` | `"眠れなかった翌朝に遅くまで寝ると、次の夜に眠りにくくなることがあります。安全、交代制勤務、病気などの理由で医療者が変更しない限り、決められた起床時刻を守ってください。"` | `"眠れなかった翌朝に遅くまで寝ると、次の夜に眠りにくくなることがあります。安全、交代制勤務、病気などの理由で医療機関から変更を勧められない限り、決めた起床時刻を守りましょう。"` |
+| `"Sleep restriction and stimulus control can cause a temporary increase in daytime sleepiness, especially early in treatment."` | `"睡眠制限療法と刺激制御法では、特に治療初期に日中の眠気が一時的に強まることがあります。"` | `"睡眠制限と刺激制御では、特にプログラム開始初期に日中の眠気が一時的に強まることがあります。"` |
+| `"Consistency is what unlocks the treatment's full benefit."` | `"継続的に守ることで、治療の効果が最大化されます。"` | `"継続的に取り組むことで、プログラムの効果が最大化されます。"` |
+| `"One or more contraindications flagged. CBT-I sleep restriction requires physician clearance before starting."` | `"禁忌事項に該当しました。CBT-Iの睡眠制限を開始する前に、医師の許可を得る必要があります。"` | `"注意事項に該当しました。睡眠スケジュールプログラムを開始する前に、医療機関にご相談されることをお勧めします。"` |
+| `"Based on your answers, please discuss CBT-I sleep restriction with your physician before proceeding. You may continue, but do so with caution."` | `"回答内容に基づき、先に進む前にCBT-Iの睡眠制限について医師にご相談ください。そのまま続けることも可能ですが、十分にご注意ください。"` | `"回答内容に基づき、先に進む前に医療機関にご相談されることをお勧めします。そのまま続けることも可能ですが、十分にご注意ください。"` |
+| `"Sleep deprivation lowers seizure threshold — CBT-I must be medically supervised."` | `"睡眠不足はけいれん発作の閾値を下げるため、CBT-Iは医師の指導のもとで行う必要があります。"` | `"睡眠不足はけいれん発作のリスクを高める可能性があります。このプログラムを開始する前に医療機関へのご相談をお勧めします。"` |
+| `"Managing early-treatment sleepiness safely and effectively."` | `"治療初期の眠気を安全かつ効果的に管理する。"` | `"プログラム開始初期の眠気を安全かつ効果的に管理する。"` |
+| `"Managing early-treatment sleepiness without compromising safety."` | `"安全を優先しながら、治療初期の眠気に対処する。"` | `"安全を優先しながら、プログラム開始初期の眠気に対処する。"` |
+
+### New JA strings to add (currently English-only)
+
+These keys exist in English but lack JA translations. Add them:
+
+| English key | JA value to add |
+|-------------|----------------|
+| `"Retaking the screening will reset your sleep therapy parameters. Your sleep logs will be preserved. Continue?"` | `"自己チェックをやり直すと、睡眠スケジュールのパラメータがリセットされます。睡眠記録は保持されます。続けますか？"` |
+| `"Physician Consultation Required"` | `"医療機関へのご相談をお勧めします"` |
+| `"Your screening identified a condition that may need medical supervision during sleep restriction therapy."` | `"自己チェックの結果、睡眠スケジュールプログラムを開始する前に医療機関へのご相談をお勧めする状態が確認されました。"` |
+
+### New keys to add (new disclaimer strings from step 1a)
+
+```json
+"Informational Use Only" : {
+  "localizations" : {
+    "ja" : {
+      "stringUnit" : {
+        "state" : "translated",
+        "value" : "ご利用にあたって"
+      }
     }
-    static var eveningAction: Color {
-        isEveningHour ? Color(light: "#4A7C6B", dark: "#68A98C") : .brandAction
+  }
+},
+"This app is for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before starting any program that alters your sleep schedule." : {
+  "localizations" : {
+    "ja" : {
+      "stringUnit" : {
+        "state" : "translated",
+        "value" : "このアプリは教育・情報提供を目的としたものであり、医療上のアドバイス、診断、または治療の代替となるものではありません。睡眠スケジュールを変更するプログラムを開始する前に、必ず医療機関にご相談ください。"
+      }
     }
-    private static var isEveningHour: Bool {
-        let h = Calendar.current.component(.hour, from: Date())
-        return h >= 21 || h < 7
-    }
+  }
 }
 ```
 
-Apply `eveningPrimary` and `eveningAction` in `DiaryEntryView` only. Dashboard and onboarding retain the standard brand palette.
+---
 
-**P2 — No warm surface option for bedtime context**: The app background is `#ECFEFF` (cool cyan-white) in all contexts. Bedtime logging would benefit from a warmer, lower-stimulation surface. Consider a secondary surface token:
+## 7. Internal naming — no rename recommended
 
-```swift
-static let sleepSurface = Color(light: "#F5F0EC", dark: "#0F1914")  // warm ivory / dark forest
-```
+**Keep all internal Swift names as-is:**
 
-Apply as the `ZStack` background in `DiaryEntryView` for current-night entries (not historical edits). No redesign required — one background color swap on one view.
+- `ClinicalProfile`, `CBTIEngine`, `CBTILesson`, `CompressionPlan` — never surfaced in UI text
+- `cbti_completed_lesson_ids` (UserDefaults key) — internal storage
+- Domain folder `SleepApp/Domain/Treatment/` — development artifact
 
-**P3 — No contextual feedback on SE at logging time**: The diary form does not show sleep efficiency to the user while they log. This is correct — displaying SE during input would increase performance anxiety. However, a brief SE reveal *after* saving (as part of the transient success overlay) could be a positive reward: "Logged · Last 7 nights: 87% SE" fades in with the checkmark. This frames SE as a weekly trend rather than a daily grade.
+Renaming internal type names and the domain folder requires coordinated updates to `project.pbxproj` plus every import site. Legal exposure is exclusively in user-visible strings; internal identifiers carry zero regulatory risk.
 
 ---
 
-## Priority Matrix
+## 8. Strings to keep unchanged (credibility anchors)
 
-| Finding | File | Impact | Effort | Priority |
-|---|---|---|---|---|
-| SOL/WASO slider tint (amber → brand w/ threshold) | `DiaryEntryView.swift:479` | High — eliminates daily anxiety signal | 15 min | P0 |
-| Titration copy layer before WeeklyReviewView is built | New / `CBTIEngine.swift` | High — motivation & trust | 2 hr | P0 |
-| Stepped onboarding wizard | `ScreeningView.swift` | High — cognitive load | 1 day | P1 |
-| Replace save modal with transient animation | `DiaryEntryView.swift` | Medium — logging friction | 2 hr | P1 |
-| Progressive clinical note disclosure | `ScreeningView.swift` | Medium — cognitive load | 1 hr | P1 |
-| Move safety toggle to collapsed extras section | `DiaryEntryView.swift` | Medium — deficit framing | 1 hr | P1 |
-| Evening color mode tokens (DiaryEntryView only) | `DesignSystem.swift` | Medium — circadian alignment | 3 hr | P2 |
-| Fix DESIGN.md typography spec to match code | `DESIGN.md` | Low — docs alignment | 30 min | P2 |
-| HealthKit auto-trigger on permission | `DiaryEntryView.swift` | Low-Medium | 1 hr | P2 |
-| Haptic feedback on dial snap | `SleepDialView.swift` | Low-Medium — tactile delight | 30 min | P2 |
-| SE reveal in post-save overlay | `DiaryEntryView.swift` | Low — positive reinforcement | 1 hr | P2 |
-| Warm sleep surface token | `DesignSystem.swift` | Low | 30 min | P3 |
-| WASO gap positioning (65% vs 50%) | `SleepDialView.swift DialCanvas` | Low — accuracy | 30 min | P3 |
+These should **not** be changed — they are the academic citation layer that provides implicit clinical credibility without making medical claims:
+
+- All `citation:` field content in `CBTILesson.swift` (Borbély, Bootzin, Spielman, Espie, AASM, VA/DoD)
+- `"CBT-I Core Curriculum"` — referring to the academic curriculum by name is legitimate
+- `"Clinical References"` section label in lesson detail — cites peer-reviewed papers, not clinical practice
+- `"Sleep Apnea Risk — STOP-BANG"` — citing a published validated tool by name is safer than paraphrasing
+- `"8 validated indicators for obstructive sleep apnea risk."` — accurately describes the published tool
+- OSA-risk 6-hour floor logic in `saveAndComplete()` — a safety feature, not a medical claim
 
 ---
 
-## Quick Wins (Isolated, Shippable Today)
+## 9. Implementation order
 
-### 1. Fix SOL/WASO slider tint — `DiaryEntryView.swift`
-Add `warningThreshold: Int = Int.max` to `MinuteSlider`. Compute tint from `value > threshold`. Call with `warningThreshold: 30` (SOL) and `warningThreshold: 45` (WASO) at callsites. Removes permanent amber from the daily logging experience.
-
-### 2. Replace "Entry Saved" alert with transient overlay — `DiaryEntryView.swift`
-Convert `.alert("Entry Saved")` to a 1.5-second `.overlay` with `checkmark.circle.fill` icon + "Logged" label, then auto-dismiss and auto-reset. Eliminates the "OK" tap after every log.
-
-### 3. Collapse safety toggle by default — `DiaryEntryView.swift`
-Wrap `safetyCard` in an `@State private var showExtras = false` disclosure. Add a chevron-labeled text button below `notesCard`. Common case (no safety concern) becomes zero-friction; rare case is still accessible.
-
-### 4. Add haptic to dial — `SleepDialView.swift`
-In `snap(binding:to:diameter:)`, after setting `binding.wrappedValue`:
-```swift
-UIImpactFeedbackGenerator(style: .light).impactOccurred()
-```
-Makes every 5-minute snap feel satisfying and confirms accuracy without any visual change.
-
-### 5. Update DESIGN.md typography roles — `DESIGN.md`
-Change lines 173–175 to reflect the actual implementation (Rounded for all display headings, not Serif). Prevents future developer confusion about the canonical type spec.
+1. **DesignSystem.swift** — two-line PhysicianAlertCard rename (fastest, isolated)
+2. **ScreeningView.swift** — disclaimer card insertion + string swaps (highest liability surface)
+3. **SettingsView.swift** — five string swaps
+4. **CBTILesson.swift** — tips/paragraphs (citations untouched)
+5. **AIPromptGenerator.swift** — system role + profile label, both locales
+6. **Localizable.xcstrings** — JA values per table above, plus two new disclaimer keys

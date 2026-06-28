@@ -26,7 +26,9 @@ struct DashboardView: View {
                 Color.appBackground.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 16) {
-                        if let plan = activePlans.first {
+                        if isTrackingOnly {
+                            noScheduleCard
+                        } else if let plan = activePlans.first {
                             SleepWindowCard(plan: plan)
                         } else {
                             noScheduleCard
@@ -51,7 +53,11 @@ struct DashboardView: View {
                                 .font(.roundedCaption())
                                 .foregroundStyle(Color.seNeutral)
                             
-                            AIAnalystCard(entries: viewModel.recentEntries, profile: profiles.first, activePlan: activePlans.first)
+                            AIAnalystCard(
+                                entries: viewModel.recentEntries,
+                                profile: profiles.first,
+                                activePlan: isTrackingOnly ? nil : activePlans.first
+                            )
                         }
                     }
                     .padding(.horizontal, 16)
@@ -71,16 +77,23 @@ struct DashboardView: View {
         }
     }
 
+    private var isTrackingOnly: Bool {
+        guard let profile = profiles.first else { return false }
+        return profile.isHighOSARisk || profile.contraindicationsFlagged
+    }
+
     private var noScheduleCard: some View {
         HStack(spacing: 14) {
-            Image(systemName: "moon.zzz")
+            Image(systemName: isTrackingOnly ? "book.fill" : "moon.zzz")
                 .font(.title2)
-                .foregroundStyle(Color.brand)
+                .foregroundStyle(isTrackingOnly ? Color.seWarning : Color.brand)
             VStack(alignment: .leading, spacing: 3) {
-                Text(LocalizedStringKey("No active sleep schedule"))
+                Text(LocalizedStringKey(isTrackingOnly ? "Sleep Diary Mode Active" : "No active sleep schedule"))
                     .font(.roundedLabel())
                     .foregroundStyle(Color.onSurface)
-                Text(LocalizedStringKey("Complete your first Weekly Review to set a schedule."))
+                Text(LocalizedStringKey(isTrackingOnly
+                    ? "Consult a healthcare provider before modifying your sleep window."
+                    : "Complete your first Weekly Review to set a schedule."))
                     .font(.roundedFootnote())
                     .foregroundStyle(Color.seNeutral)
             }
@@ -268,7 +281,7 @@ struct AIAnalystCard: View {
                 Spacer()
             }
             
-            Text("Generate a privacy-safe, structured prompt containing your sleep logs and clinical parameters. You can copy and paste this into any external AI (like ChatGPT, Claude, or Gemini) for a deep analysis of your sleep patterns.")
+            Text("Generate a privacy-safe, structured prompt containing your sleep logs and schedule parameters. You can copy and paste this into any external AI (like ChatGPT, Claude, or Gemini) for a summary of your sleep patterns.")
                 .font(.roundedFootnote())
                 .foregroundStyle(Color.seNeutral)
                 .lineLimit(nil)

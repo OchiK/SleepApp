@@ -56,7 +56,20 @@ final class DashboardViewModel: ObservableObject {
     }
 
     var hasSafetyFlag: Bool {
-        recentEntries.contains { $0.feltUnsafeDueToSleepiness }
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let sevenDaysAgo = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+
+        let fmt = DateFormatter()
+        fmt.dateFormat = "yyyy-MM-dd"
+        fmt.timeZone = TimeZone.current
+
+        return recentEntries.contains { entry in
+            guard entry.feltUnsafeDueToSleepiness else { return false }
+            guard let wakeDate = fmt.date(from: entry.wakeDayKey) else { return false }
+            guard let safetyDate = calendar.date(byAdding: .day, value: -1, to: wakeDate) else { return false }
+            return safetyDate >= sevenDaysAgo
+        }
     }
 
     // MARK: - Private Helpers

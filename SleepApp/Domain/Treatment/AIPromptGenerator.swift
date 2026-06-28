@@ -15,27 +15,27 @@ struct AIPromptGenerator {
     
     private func generateEnglishPrompt() -> String {
         var p = ""
-        p += "You are an expert sleep coach and clinical AI trained in Cognitive Behavioral Therapy for Insomnia (CBT-I).\n"
-        p += "Analyze my recent sleep tracking data and provide an easy-to-understand breakdown of my sleep habits, trends, and progress. Keep your analysis clear, friendly, and free of overly technical medical jargon.\n\n"
-        
-        p += "### My Profile & Health Checks\n"
-        p += "- Therapy: CBT-I (Cognitive Behavioral Therapy for Insomnia - aligning time in bed with actual sleep to build sleep drive)\n"
+        p += "You are a personal self-help sleep coach summarizing sleep diary trends. You do not diagnose conditions, provide medical advice, or recommend specific medical treatments or schedule changes.\n"
+        p += "Analyze my recent sleep tracking data and provide an easy-to-understand summary of my sleep habits and patterns. Keep your response clear, friendly, and focused on behavioral observations — not medical conclusions.\n\n"
+
+        p += "### My Profile & Safety Checks\n"
+        p += "- Method: Behavioral sleep conditioning (aligning time in bed with actual sleep to build sleep drive)\n"
         if let profile = profile {
-            p += "- Potential Sleep Apnea (Breathing Issue) Risk: \(profile.isHighOSARisk ? "High Risk" : "Low Risk") (STOP-BANG Score: \(profile.stopBangScore)/8 - checks for snoring, daytime fatigue, breathing pauses, high blood pressure, etc.)\n"
-            p += "- Bipolar/Mania Flag: \(profile.hasBipolarOrManiaRisk ? "Yes" : "No") (requires doctor guidance)\n"
-            p += "- Seizure Condition Flag: \(profile.hasSeizureDisorder ? "Yes" : "No") (requires doctor guidance)\n"
-            p += "- Fall Risk Flag: \(profile.hasFallRisk ? "Yes" : "No") (requires doctor guidance)\n"
-            p += "- Heart/Lung Condition Flag: \(profile.hasUnstableCardiopulmonaryCondition ? "Yes" : "No") (requires doctor guidance)\n"
-            
+            p += "- Breathing habit flag: \(profile.isHighOSARisk ? "Yes" : "No") (self-reported breathing indicators during sleep)\n"
+            p += "- Mood condition flag: \(profile.hasBipolarOrManiaRisk ? "Yes" : "No") (consult a healthcare provider before schedule changes)\n"
+            p += "- Seizure condition flag: \(profile.hasSeizureDisorder ? "Yes" : "No") (consult a healthcare provider before schedule changes)\n"
+            p += "- Fall risk flag: \(profile.hasFallRisk ? "Yes" : "No") (consult a healthcare provider before schedule changes)\n"
+            p += "- Heart/lung condition flag: \(profile.hasUnstableCardiopulmonaryCondition ? "Yes" : "No") (consult a healthcare provider before schedule changes)\n"
+
             if profile.isHighOSARisk || profile.contraindicationsFlagged {
-                p += "- Note: A minimum sleep window floor of 6 hours (360 minutes) is enforced for my safety.\n"
+                p += "- Note: Automated schedule conditioning is disabled for this user. Diary tracking and self-help content only.\n"
             }
         } else {
-            p += "- Health screening profile not completed yet.\n"
+            p += "- Safety self-check not yet completed.\n"
         }
         
         p += "\n### Active Sleep Schedule\n"
-        if let plan = activePlan {
+        if let plan = activePlan, !isTrackingOnly {
             let wakeHour = plan.fixedWakeMinuteOfDay / 60
             let wakeMin = plan.fixedWakeMinuteOfDay % 60
             let wakeStr = String(format: "%02d:%02d", wakeHour, wakeMin)
@@ -104,37 +104,37 @@ struct AIPromptGenerator {
         }
         
         p += "\n### Analysis Questions\n"
-        p += "1. How is my Sleep Efficiency (SE%) trending? (Is it consistently >= 90% meaning my window could be expanded, or < 85% meaning it should be compressed to help me sleep more deeply?)\n"
-        p += "2. What are the key patterns in how long it takes me to fall asleep and my nighttime awakenings? Are there specific trigger nights?\n"
-        p += "3. In simple terms, should I discuss adjusting my sleep opportunity window (expanding, compressing, or holding) with my doctor at my next review?\n"
-        p += "4. What practical, easy behavioral adjustments can I make to improve my sleep hygiene based on my daily notes and numbers?\n"
-        
+        p += "1. How is my Sleep Efficiency (SE%) trending over the logged nights? Describe the general direction without recommending a specific schedule change.\n"
+        p += "2. What patterns do you notice in how long it takes me to fall asleep and my nighttime awakenings? Are there any notable nights that stand out?\n"
+        p += "3. Based on my diary notes and numbers, what practical behavioral habits might support better sleep quality?\n"
+        p += "4. Are there any observations I might want to bring up with a healthcare provider?\n"
+
         return p
     }
     
     private func generateJapanesePrompt() -> String {
         var p = ""
-        p += "あなたは不眠症の認知行動療法（CBT-I）を専門とする睡眠コーチであり、優秀なAIです。\n"
-        p += "私の最近の睡眠データを分析し、睡眠パターン、傾向、進捗状況について、専門用語を避けて分かりやすく解説してください。\n\n"
-        
-        p += "### プロフィールと健康状態チェック\n"
-        p += "- 治療法: CBT-I（不眠症に対する認知行動療法。ベッドに入っている時間を実際の睡眠時間に近づけることで、睡眠の効率を高めます）\n"
+        p += "あなたは、個人のセルフケアを支える睡眠コーチとして、睡眠日記の傾向をまとめます。疾患の診断、医療アドバイス、特定のスケジュール変更の推奨は行いません。\n"
+        p += "私の最近の睡眠データを分析し、睡眠パターンや習慣について、行動的な観察に基づいて分かりやすくまとめてください。医学的な結論は出さないでください。\n\n"
+
+        p += "### プロフィールと安全セルフチェック\n"
+        p += "- 方法: 行動的睡眠コンディショニング（ベッドに入っている時間を実際の睡眠時間に近づけることで、睡眠の効率を高めます）\n"
         if let profile = profile {
-            p += "- 睡眠時無呼吸のリスク: \(profile.isHighOSARisk ? "高リスク" : "低リスク") (STOP-BANGスコア: \(profile.stopBangScore)/8 - いびき、日中の眠気、呼吸停止の指摘、高血圧などのチェック)\n"
-            p += "- 双極性障害（躁うつ病）のリスク: \(profile.hasBipolarOrManiaRisk ? "あり" : "なし") (医師の指導が必要な可能性があります)\n"
-            p += "- てんかん等のけいれん症状: \(profile.hasSeizureDisorder ? "あり" : "なし") (医師の指導が必要な可能性があります)\n"
-            p += "- 転倒のリスク: \(profile.hasFallRisk ? "あり" : "なし") (医師の指導が必要な可能性があります)\n"
-            p += "- 心臓や肺の疾患: \(profile.hasUnstableCardiopulmonaryCondition ? "あり" : "なし") (医師の指導が必要な可能性があります)\n"
-            
+            p += "- 呼吸習慣のフラグ: \(profile.isHighOSARisk ? "あり" : "なし") (睡眠中の呼吸に関する自己申告の項目)\n"
+            p += "- 気分障害のフラグ: \(profile.hasBipolarOrManiaRisk ? "あり" : "なし") (スケジュール変更の前に医療専門家に相談することを推奨します)\n"
+            p += "- けいれん症状のフラグ: \(profile.hasSeizureDisorder ? "あり" : "なし") (スケジュール変更の前に医療専門家に相談することを推奨します)\n"
+            p += "- 転倒リスクのフラグ: \(profile.hasFallRisk ? "あり" : "なし") (スケジュール変更の前に医療専門家に相談することを推奨します)\n"
+            p += "- 心臓・肺の疾患フラグ: \(profile.hasUnstableCardiopulmonaryCondition ? "あり" : "なし") (スケジュール変更の前に医療専門家に相談することを推奨します)\n"
+
             if profile.isHighOSARisk || profile.contraindicationsFlagged {
-                p += "- 注意: 安全のため、ベッドにいる時間（睡眠可能時間）は最低6時間以上に制限されています。\n"
+                p += "- 注意: このユーザーは自動スケジュールコンディショニングが無効です。睡眠日記とセルフケア向けコンテンツのみ利用できます。\n"
             }
         } else {
-            p += "- 健康チェックがまだ完了していません。\n"
+            p += "- 安全セルフチェックがまだ完了していません。\n"
         }
         
         p += "\n### 現在の睡眠スケジュール\n"
-        if let plan = activePlan {
+        if let plan = activePlan, !isTrackingOnly {
             let wakeHour = plan.fixedWakeMinuteOfDay / 60
             let wakeMin = plan.fixedWakeMinuteOfDay % 60
             let wakeStr = String(format: "%02d:%02d", wakeHour, wakeMin)
@@ -203,11 +203,16 @@ struct AIPromptGenerator {
         }
         
         p += "\n### 分析の質問\n"
-        p += "1. 私の睡眠効率（SE%）はどのように推移していますか？（90%以上を維持できていれば睡眠可能時間を延ばす目安、85%未満なら短縮して深く眠る目安、85〜89%は維持の目安です）\n"
-        p += "2. 布団に入ってから眠るまでの時間や、夜中に目が覚める時間にどのような傾向が見られますか？\n"
-        p += "3. 次回の見直しに向けて、ベッドにいる時間を延ばす、短縮する、あるいは現状維持にするなど、医師に相談すべき方向性について分かりやすく教えてください。\n"
-        p += "4. 日記のメモや数値データから考えて、睡眠の質を高めるために今すぐ実践できる具体的なアドバイスはありますか？\n"
-        
+        p += "1. 記録された夜の睡眠効率（SE%）はどのように推移していますか？特定のスケジュール変更を推奨せず、全体的な傾向を教えてください。\n"
+        p += "2. 入眠にかかる時間や夜中に目が覚める時間に、どのようなパターンが見られますか？目立つ夜はありましたか？\n"
+        p += "3. 日記のメモや数値データから考えて、睡眠の質をサポートできる行動習慣はありますか？\n"
+        p += "4. 医療専門家に相談するとよいかもしれない気になる点はありますか？\n"
+
         return p
+    }
+
+    private var isTrackingOnly: Bool {
+        guard let profile else { return false }
+        return profile.isHighOSARisk || profile.contraindicationsFlagged
     }
 }

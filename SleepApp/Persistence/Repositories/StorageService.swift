@@ -70,18 +70,53 @@ final class StorageService {
         }
     }
 
-    /// Completes onboarding in one transaction and seeds the dashboard with an
-    /// active schedule when the user does not already have one.
+    /// Completes onboarding in one transaction. Pass a non-nil `initialPlan` only
+    /// for low-risk users; flagged users enter tracking-only mode with no active plan.
     func completeOnboarding(
         profile: ClinicalProfile,
-        initialPlan: CompressionPlan
+        initialPlan: CompressionPlan?
     ) throws {
         do {
             let plans = try modelContext.fetch(FetchDescriptor<CompressionPlan>())
             modelContext.insert(profile)
-            if !plans.contains(where: { $0.statusRawValue == "active" }) {
-                modelContext.insert(initialPlan)
+            if let plan = initialPlan {
+                if !plans.contains(where: { $0.statusRawValue == "active" }) {
+                    modelContext.insert(plan)
+                }
+            } else {
+                for plan in plans where plan.statusRawValue == "active" {
+                    plan.statusRawValue = "superseded"
+                }
             }
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
+    }
+
+    func clearCompressionPlans() throws {
+        let descriptor = FetchDescriptor<CompressionPlan>()
+        let plans = try modelContext.fetch(descriptor)
+        for plan in plans {
+            modelContext.delete(plan)
+        }
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
+    }
+
+    /// Clears the safety profile and every schedule in one save so a failed reset
+    /// cannot leave an active schedule without its safety profile.
+    func resetSafetyAssessment() throws {
+        do {
+            let profiles = try modelContext.fetch(FetchDescriptor<ClinicalProfile>())
+            let plans = try modelContext.fetch(FetchDescriptor<CompressionPlan>())
+            profiles.forEach(modelContext.delete)
+            plans.forEach(modelContext.delete)
             try modelContext.save()
         } catch {
             modelContext.rollback()

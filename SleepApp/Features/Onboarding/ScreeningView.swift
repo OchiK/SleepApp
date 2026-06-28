@@ -23,6 +23,7 @@ struct ScreeningView: View {
     @State private var fallRisk: Bool? = nil
     @State private var cardiopulmonary: Bool? = nil
 
+    @State private var disclaimerAccepted = false
     @State private var saveError: String?
 
     // MARK: - Computed
@@ -87,9 +88,9 @@ struct ScreeningView: View {
 
     private var stepTitle: LocalizedStringKey {
         switch currentStep {
-        case 0: return "About You"
-        case 1: return "Breathing Risks"
-        default: return "Health Warnings"
+        case 0: return "Safety Self-Check"
+        case 1: return "Breathing Habits"
+        default: return "Additional Safety Flags"
         }
     }
 
@@ -101,10 +102,10 @@ struct ScreeningView: View {
                 Image(systemName: "moon.stars.fill")
                     .font(.largeTitle)
                     .foregroundStyle(Color.brand)
-                Text("Let's customize your therapy.")
+                Text("Let's set up your personal sleep routine.")
                     .font(.serifTitle())
                     .foregroundStyle(Color.onSurface)
-                Text("A few brief clinical questions help set safe, effective therapy parameters. Your answers are stored only on this device and stay completely private.")
+                Text("A short self-check helps determine whether automated schedule conditioning fits your situation. Your answers stay private on this device.")
                     .font(.roundedBody())
                     .foregroundStyle(Color.onSurface.opacity(0.7))
             }
@@ -112,16 +113,43 @@ struct ScreeningView: View {
             .cardStyle()
 
             VStack(alignment: .leading, spacing: 12) {
-                screeningPreviewRow(icon: "waveform.path", title: "Breathing Risks", description: "8 questions about sleep apnea indicators")
+                screeningPreviewRow(icon: "waveform.path", title: "Breathing Habits", description: "8 questions about breathing during sleep")
                 Divider()
-                screeningPreviewRow(icon: "cross.case.fill", title: "Health Warnings", description: "4 questions about conditions requiring supervision")
+                screeningPreviewRow(icon: "cross.case.fill", title: "Safety Flags", description: "4 questions about conditions requiring extra care")
             }
             .cardStyle()
 
-            Button("Continue to Screening") {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Important Notice")
+                    .sectionLabelStyle()
+                Text("This app is for personal self-help and general wellness. It is not a medical device and does not diagnose conditions, provide medical advice, or replace care from a qualified healthcare provider. If you have health concerns, consult a doctor before changing your sleep habits.")
+                    .font(.roundedFootnote())
+                    .foregroundStyle(Color.onSurface.opacity(0.75))
+                Button {
+                    withAnimation(.easeInOut(duration: 0.15)) {
+                        disclaimerAccepted.toggle()
+                    }
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: disclaimerAccepted ? "checkmark.square.fill" : "square")
+                            .font(.title3)
+                            .foregroundStyle(disclaimerAccepted ? Color.brandAction : Color.seNeutral)
+                        Text("I understand this is a personal self-help tool, not medical advice.")
+                            .font(.roundedFootnote())
+                            .foregroundStyle(Color.onSurface)
+                            .multilineTextAlignment(.leading)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+            .cardStyle()
+
+            Button("Continue to Self-Check") {
                 withAnimation(.easeInOut(duration: 0.25)) { currentStep = 1 }
             }
             .buttonStyle(PrimaryButtonStyle())
+            .disabled(!disclaimerAccepted)
+            .opacity(disclaimerAccepted ? 1 : 0.45)
         }
     }
 
@@ -149,8 +177,7 @@ struct ScreeningView: View {
     private var breathingRisksStep: some View {
         VStack(spacing: 16) {
             stopBangCard
-            riskScoreCard
-            Button("Next: Health Warnings") {
+            Button("Next: Safety Flags") {
                 withAnimation(.easeInOut(duration: 0.25)) { currentStep = 2 }
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -163,7 +190,7 @@ struct ScreeningView: View {
         VStack(spacing: 16) {
             contraindicationsCard
             if isHighOSARisk || hasContraindication {
-                PhysicianAlertCard()
+                ProfessionalReviewCard()
             }
             if let error = saveError {
                 errorCard(error)
@@ -182,102 +209,39 @@ struct ScreeningView: View {
     private var stopBangCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Sleep Apnea Risk — STOP-BANG")
+                Text("Breathing Self-Check")
                     .sectionLabelStyle()
-                Text("8 validated indicators for obstructive sleep apnea risk.")
+                Text("8 questions about your breathing habits during sleep.")
                     .font(.roundedFootnote())
                     .foregroundStyle(Color.seNeutral)
             }
 
-            DiagnosticCard(question: "Do you snore loudly?", clinicalNote: "Snoring from airway collapse is the most common OSA symptom.", icon: "waveform.path", isOn: $snoring)
-            DiagnosticCard(question: "Do you often feel tired or sleepy during the day?", clinicalNote: "Fragmented sleep from breathing interruptions causes excessive daytime sleepiness.", icon: "zzz", isOn: $tired)
-            DiagnosticCard(question: "Has anyone observed you stop breathing during sleep?", clinicalNote: "Witnessed apneas are the most specific clinical predictor of OSA.", icon: "eye.slash", isOn: $observedApnea)
-            DiagnosticCard(question: "Do you have or are treated for high blood pressure?", clinicalNote: "Recurrent arousal from apneas activates the stress response, raising blood pressure.", icon: "heart.fill", isOn: $highBP)
-            DiagnosticCard(question: "BMI greater than 35?", clinicalNote: "Excess soft tissue around the airway significantly raises collapse risk during sleep.", icon: "figure.stand", isOn: $bmiOver35)
-            DiagnosticCard(question: "Age greater than 50?", clinicalNote: "Airway muscle tone decreases with age, increasing the likelihood of obstruction.", icon: "calendar", isOn: $ageOver50)
-            DiagnosticCard(question: "Neck circumference greater than 40 cm?", clinicalNote: "A larger neck correlates with more pharyngeal soft tissue and OSA risk.", icon: "ruler", isOn: $neckOver40)
-            DiagnosticCard(question: "Sex assigned male at birth?", clinicalNote: "Testosterone promotes upper-airway fat deposition and muscle relaxation during sleep.", icon: "person.fill", isOn: $sexMale)
+            DiagnosticCard(question: "Do you snore loudly?", clinicalNote: "Loud snoring can be a sign that breathing is interrupted during sleep, which may affect sleep quality.", icon: "waveform.path", isOn: $snoring)
+            DiagnosticCard(question: "Do you often feel tired or sleepy during the day?", clinicalNote: "Feeling unrested after a full night's sleep may suggest that sleep quality — not just quantity — needs attention.", icon: "zzz", isOn: $tired)
+            DiagnosticCard(question: "Has anyone observed you stop breathing during sleep?", clinicalNote: "Pauses in breathing during sleep can interfere with restorative rest and are worth discussing with a healthcare provider.", icon: "eye.slash", isOn: $observedApnea)
+            DiagnosticCard(question: "Do you have or are treated for high blood pressure?", clinicalNote: "High blood pressure and poor sleep quality can be related. A doctor can advise on whether sleep changes are appropriate.", icon: "heart.fill", isOn: $highBP)
+            DiagnosticCard(question: "BMI greater than 35?", clinicalNote: "Body weight can affect breathing comfort during sleep. This helps us determine the safest starting schedule for you.", icon: "figure.stand", isOn: $bmiOver35)
+            DiagnosticCard(question: "Age greater than 50?", clinicalNote: "Sleep patterns naturally change with age. This helps us tailor the program to your needs.", icon: "calendar", isOn: $ageOver50)
+            DiagnosticCard(question: "Neck circumference greater than 40 cm?", clinicalNote: "Neck size is one of several factors used to assess breathing comfort during sleep.", icon: "ruler", isOn: $neckOver40)
+            DiagnosticCard(question: "Sex assigned male at birth?", clinicalNote: "Biological factors can influence sleep and breathing patterns. This helps personalize your program.", icon: "person.fill", isOn: $sexMale)
         }
         .cardStyle()
-    }
-
-    private var riskScoreCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Breathing Risk Score")
-                    .sectionLabelStyle()
-                Spacer()
-                HStack(spacing: 4) {
-                    Text(stopBangRiskLabel)
-                    Text("· \(stopBangScore) / 8")
-                }
-                .font(.dataTitle2())
-                .foregroundStyle(stopBangScoreColor)
-            }
-
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(Color.primaryContainer)
-                        .frame(height: 12)
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(stopBangScoreColor)
-                        .frame(width: geo.size.width * CGFloat(stopBangScore) / 8.0, height: 12)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: stopBangScore)
-                }
-            }
-            .frame(height: 12)
-
-            HStack {
-                Text("0").font(.roundedCaption2()).foregroundStyle(Color.seNeutral)
-                Spacer()
-                Text("STOP-BANG score").font(.roundedCaption2()).foregroundStyle(Color.seNeutral)
-                Spacer()
-                Text("8").font(.roundedCaption2()).foregroundStyle(Color.seNeutral)
-            }
-
-            if isHighOSARisk {
-                HStack(spacing: 10) {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(Color.seError)
-                    Text("High apnea risk detected. Your minimum sleep time will be set to 6 hours.")
-                        .font(.roundedFootnote())
-                        .foregroundStyle(Color.seError)
-                }
-                .padding(12)
-                .background(Color.errorContainer)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            }
-        }
-        .cardStyle()
-    }
-
-    private var stopBangScoreColor: Color {
-        if isHighOSARisk { return Color.seError }
-        if stopBangScore >= 3 { return Color.seWarning }
-        return Color.brandAction
-    }
-
-    private var stopBangRiskLabel: LocalizedStringKey {
-        if isHighOSARisk { return "High" }
-        if stopBangScore >= 3 { return "Intermediate" }
-        return "Low"
     }
 
     private var contraindicationsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Health Warnings")
+                Text("Additional Safety Flags")
                     .sectionLabelStyle()
-                Text("These conditions require medical supervision during sleep restriction.")
+                Text("These conditions mean that changing your sleep schedule should only happen with guidance from a healthcare provider.")
                     .font(.roundedFootnote())
                     .foregroundStyle(Color.seNeutral)
             }
 
-            DiagnosticCard(question: "Bipolar disorder or history of mania", clinicalNote: "Sleep restriction can trigger manic episodes — physician supervision is required before starting.", icon: "bolt.fill", isOn: $bipolarRisk)
-            DiagnosticCard(question: "Epilepsy or frequent seizures", clinicalNote: "Sleep deprivation lowers seizure threshold — CBT-I must be medically supervised.", icon: "waveform.path.ecg", isOn: $seizureDisorder)
-            DiagnosticCard(question: "High fall risk", clinicalNote: "Initial drowsiness from sleep restriction increases accident and fall risk.", icon: "figure.fall", isOn: $fallRisk)
-            DiagnosticCard(question: "Unstable heart or lung condition", clinicalNote: "Severe sleep restriction may stress the cardiovascular and respiratory systems.", icon: "lungs.fill", isOn: $cardiopulmonary)
+            DiagnosticCard(question: "Bipolar disorder or history of mania", clinicalNote: "Changes to sleep timing can affect mood stability. A healthcare provider should be involved before adjusting your sleep schedule.", icon: "bolt.fill", isOn: $bipolarRisk)
+            DiagnosticCard(question: "Epilepsy or frequent seizures", clinicalNote: "Sleep changes may affect seizure threshold. Please consult a healthcare provider before modifying your sleep schedule.", icon: "waveform.path.ecg", isOn: $seizureDisorder)
+            DiagnosticCard(question: "High fall risk", clinicalNote: "Increased drowsiness during schedule adjustment may raise fall risk. Extra caution and professional guidance are recommended.", icon: "figure.fall", isOn: $fallRisk)
+            DiagnosticCard(question: "Unstable heart or lung condition", clinicalNote: "Adjusting sleep schedules may affect cardiovascular or respiratory comfort. Consult a healthcare provider first.", icon: "lungs.fill", isOn: $cardiopulmonary)
         }
         .cardStyle()
     }
@@ -313,10 +277,11 @@ struct ScreeningView: View {
             hasUnstableCardiopulmonaryCondition: cardiopulmonary ?? false,
             completedAt: Date()
         )
-        let minimumWindowMinutes = profile.isHighOSARisk ? 360 : 300
-        let initialPlan = CompressionPlan(
+        // Flagged users enter Sleep Diary & Self-Help mode; no active schedule is seeded.
+        let isFlagged = profile.isHighOSARisk || profile.contraindicationsFlagged
+        let initialPlan: CompressionPlan? = isFlagged ? nil : CompressionPlan(
             fixedWakeMinuteOfDay: 360,
-            windowMinutes: max(420, minimumWindowMinutes),
+            windowMinutes: 420,
             statusRawValue: "active"
         )
         do {

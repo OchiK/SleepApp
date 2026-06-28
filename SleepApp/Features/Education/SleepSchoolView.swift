@@ -291,7 +291,7 @@ private struct LessonPage: View {
 
     private var citationSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("References")
+            Text("Research References")
                 .sectionLabelStyle()
             Text(verbatim: lesson.citation)
                 .font(.roundedFootnote())

@@ -1,290 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "building drive" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠圧を高めている段階"
-          }
-        }
-      }
-    },
-    "Consolidating Sleep Window" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間帯を整える"
-          }
-        }
-      }
-    },
-    "Expanding Sleep Opportunity" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠機会を広げる"
-          }
-        }
-      }
-    },
-    "healthy range" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "健康的な範囲"
-          }
-        }
-      }
-    },
-    "highly efficient" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠効率が非常に高い"
-          }
-        }
-      }
-    },
-    "Maintaining Sleep Schedule" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠スケジュールを維持"
-          }
-        }
-      }
-    },
-    "Safety Stability Hold" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安全のため現状を維持"
-          }
-        }
-      }
-    },
-    "weekly_review.reason.minimum_floor" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your sleep window is consolidated to its safe clinical limit. Let's focus on consistency this week."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時間は臨床上安全な最短時間に達しています。今週は一貫したスケジュールを意識しましょう。"
-          }
-        }
-      }
-    },
-    "weekly_review.reason.safety_hold" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Safety first: We've locked your schedule to keep you alert and safe during the day."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安全を最優先し、日中の覚醒と安全を保つため、今週のスケジュールは変更しません。"
-          }
-        }
-      }
-    },
-    "weekly_review.reason.se_between_85_90" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your sleep efficiency was %@%%. Keep this schedule consistent to lock in your sleep drive."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠効率は%@％でした。睡眠圧を定着させるため、このスケジュールを続けましょう。"
-          }
-        }
-      }
-    },
-    "weekly_review.reason.se_ge_90" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Excellent work. Your sleep efficiency was %@%%. We are adding 15 minutes of sleep opportunity this week."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "よくできました。睡眠効率は%@％でした。今週は睡眠時間を15分延長します。"
-          }
-        }
-      }
-    },
-    "weekly_review.reason.se_lt_85" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your average sleep efficiency was %@%%. We are focusing your sleep window by 15 minutes to strengthen your sleep drive and reduce time awake in bed."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "平均睡眠効率は%@％でした。睡眠圧を高め、ベッドで目覚めている時間を減らすため、睡眠時間を15分短縮します。"
-          }
-        }
-      }
-    },
-    "4 questions about conditions requiring supervision" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "医師の管理が必要な状態に関する4つの質問"
-          }
-        }
-      }
-    },
-    "8 questions about sleep apnea indicators" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "睡眠時無呼吸の兆候に関する8つの質問"
-          }
-        }
-      }
-    },
-    "A few brief clinical questions help set safe, effective therapy parameters. Your answers are stored only on this device and stay completely private." : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安全で効果的な治療内容を設定するために、いくつかの簡単な質問にお答えください。回答はこのデバイス内にのみ保存され、外部には共有されません。"
-          }
-        }
-      }
-    },
-    "About You" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたについて"
-          }
-        }
-      }
-    },
-    "Back" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "戻る"
-          }
-        }
-      }
-    },
-    "Breathing Risks" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "呼吸リスク"
-          }
-        }
-      }
-    },
-    "Continue to Screening" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スクリーニングへ進む"
-          }
-        }
-      }
-    },
-    "Finish Setup" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定を完了"
-          }
-        }
-      }
-    },
-    "Let's customize your therapy." : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたに合った治療を設定しましょう。"
-          }
-        }
-      }
-    },
-    "Next: Health Warnings" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "次へ：健康上の注意点"
-          }
-        }
-      }
-    },
-    "No" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いいえ"
-          }
-        }
-      }
-    },
-    "Why does this matter?" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "なぜ重要ですか？"
-          }
-        }
-      }
-    },
-    "Yes" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "はい"
-          }
-        }
-      }
-    },
-    "· %@ / 8" : {
-      "comment" : "A description of the STOP-BANG score, indicating the score value and the maximum possible score.",
-      "isCommentAutoGenerated" : true
-    },
     "%@" : {
       "comment" : "A label displaying a numeric value.",
       "isCommentAutoGenerated" : true
@@ -562,16 +278,34 @@
         }
       }
     },
-    "0" : {
-      "comment" : "A label displayed in the lower-right corner of the risk gauge.",
-      "isCommentAutoGenerated" : true
-    },
     "0 = worst, 10 = best/most" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "0 = 最悪、10 = 最高/最多"
+          }
+        }
+      }
+    },
+    "4 questions about conditions requiring extra care" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全に関する4つの質問"
+          }
+        }
+      }
+    },
+    "4 questions about conditions requiring supervision" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "医師の管理が必要な状態に関する4つの質問"
           }
         }
       }
@@ -615,12 +349,41 @@
         }
       }
     },
-    "8" : {
-      "comment" : "A label for the maximum score of the STOP-BANG score.",
-      "isCommentAutoGenerated" : true
+    "8 questions about breathing during sleep" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠中の呼吸に関する8つの質問"
+          }
+        }
+      }
+    },
+    "8 questions about sleep apnea indicators" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時無呼吸の兆候に関する8つの質問"
+          }
+        }
+      }
+    },
+    "8 questions about your breathing habits during sleep." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠中の呼吸習慣に関する8つの質問です。"
+          }
+        }
+      }
     },
     "8 validated indicators for obstructive sleep apnea risk." : {
       "comment" : "A description of the STOP-BANG screening.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ja" : {
@@ -639,6 +402,17 @@
       "comment" : "A label displayed on a sleep dial.",
       "isCommentAutoGenerated" : true
     },
+    "A consistent wake time is a standard part of behavioral sleep programs. Getting up at the planned time every day reduces day-to-day changes in your sleep schedule." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎日同じ時刻に起きることは、睡眠習慣を整える基本です。決めた時刻に起きると、日による睡眠スケジュールのずれを減らせます。"
+          }
+        }
+      }
+    },
     "A consistent wake time is a standard part of stimulus control and sleep restriction therapy. Getting up at the planned time every day reduces day-to-day changes in your sleep schedule." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -646,6 +420,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一定の起床時刻は、刺激制御法と睡眠制限療法の標準的な取り組みです。毎日決めた時刻に起きることで、日による睡眠スケジュールのずれを減らします。"
+          }
+        }
+      }
+    },
+    "A few brief clinical questions help set safe, effective therapy parameters. Your answers are stored only on this device and stay completely private." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全で効果的な治療内容を設定するために、いくつかの簡単な質問にお答えください。回答はこのデバイス内にのみ保存され、外部には共有されません。"
           }
         }
       }
@@ -693,6 +478,38 @@
         }
       }
     },
+    "A short self-check helps determine whether automated schedule conditioning fits your situation. Your answers stay private on this device." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "短いセルフチェックで、自動スケジュールコンディショニングが今の状況に合うかを確認します。回答はこの端末内だけに保存されます。"
+          }
+        }
+      }
+    },
+    "A short self-check helps us determine whether automated schedule conditioning is appropriate for you. Your answers are stored only on this device and stay completely private." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この短いセルフチェックで、自動スケジュールコンディショニングが適切かどうかを確認します。回答はこのデバイス内にのみ保存され、完全にプライベートに保たれます。"
+          }
+        }
+      }
+    },
+    "A tighter window can temporarily increase sleepiness. The program may need to be paused or adapted for severe daytime sleepiness, bipolar disorder, uncontrolled seizures, fall risk, shift work, or unstable health conditions." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間帯を短くすると、一時的に眠気が強まることがあります。日中の強い眠気、双極症、コントロールされていないけいれん発作、転倒リスク、交代制勤務、不安定な健康状態がある場合は、プログラムの中断や調整が必要です。"
+          }
+        }
+      }
+    },
     "A tighter window can temporarily increase sleepiness. Treatment may need to be paused or adapted for severe daytime sleepiness, bipolar disorder, uncontrolled seizures, fall risk, shift work, or unstable medical or mental health conditions." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -700,6 +517,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡眠可能時間を短くすると、一時的に眠気が強まることがあります。日中の強い眠気、双極症、コントロールされていないけいれん発作、転倒リスク、交代制勤務、不安定な心身の状態がある場合は、治療の中断や調整が必要です。"
+          }
+        }
+      }
+    },
+    "About You" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたについて"
           }
         }
       }
@@ -747,6 +575,27 @@
         }
       }
     },
+    "Additional Safety Flags" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全に関する追加確認"
+          }
+        }
+      }
+    },
+    "Adjusting sleep schedules may affect cardiovascular or respiratory comfort. Consult a healthcare provider first." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠スケジュールの変更は、心臓や呼吸の状態に影響することがあります。先に医療専門家へ相談してください。"
+          }
+        }
+      }
+    },
     "After a poor night, sleeping late may make the next bedtime harder. Keep the prescribed wake time unless your clinician changes it for safety, shift work, illness, or another medical reason." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -754,6 +603,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "眠れなかった翌朝に遅くまで寝ると、次の夜に眠りにくくなることがあります。安全、交代制勤務、病気などの理由で医療者が変更しない限り、決められた起床時刻を守ってください。"
+          }
+        }
+      }
+    },
+    "After a poor night, sleeping late may make the next bedtime harder. Keep the scheduled wake time unless your healthcare provider changes it for safety, shift work, illness, or another reason." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よく眠れなかった翌朝に遅くまで寝ると、次の夜に眠りにくくなることがあります。安全上の理由、交代制勤務、体調不良などで医療専門家から変更を勧められた場合を除き、決めた起床時刻を守りましょう。"
           }
         }
       }
@@ -812,6 +672,7 @@
       }
     },
     "Answer these brief clinical questions honestly. Your responses are stored only on this device and guide the therapy parameters." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -875,6 +736,17 @@
         }
       }
     },
+    "Ask your healthcare provider before changing the schedule after a difficult night." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よく眠れなかった夜のあとにスケジュールを変える場合は、先に医療専門家へ相談してください。"
+          }
+        }
+      }
+    },
     "Auto-fill from Apple Health" : {
       "localizations" : {
         "ja" : {
@@ -929,6 +801,17 @@
         }
       }
     },
+    "Avoid naps unless your healthcare provider recommends one for safety." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全上の理由で医療専門家から勧められた場合を除き、昼寝は控えましょう。"
+          }
+        }
+      }
+    },
     "Awake during the night" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -936,6 +819,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "夜中に目が覚めていた時間"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戻る"
           }
         }
       }
@@ -968,11 +862,33 @@
       }
     },
     "Based on your answers, please discuss CBT-I sleep restriction with your physician before proceeding. You may continue, but do so with caution." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "回答内容に基づき、先に進む前にCBT-Iの睡眠制限について医師にご相談ください。そのまま続けることも可能ですが、十分にご注意ください。"
+          }
+        }
+      }
+    },
+    "Based on your safety self-check, automated sleep schedule conditioning is not available. You can continue using the sleep diary to track your patterns and read lessons in Sleep School." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全セルフチェックの結果に基づき、自動スリープスケジュールコンディショニングはご利用いただけません。引き続き睡眠日記でパターンを記録したり、スリープスクールのレッスンをお読みいただけます。"
+          }
+        }
+      }
+    },
+    "Based on your safety self-check, automated sleep schedule conditioning is not available. You can still use the sleep diary and the self-help lessons in Sleep School." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全セルフチェックの結果により、自動スケジュールコンディショニングは利用できません。睡眠日記と「睡眠スクール」のセルフケア向けレッスンは引き続き利用できます。"
           }
         }
       }
@@ -995,6 +911,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "就寝時の条件づけ"
+          }
+        }
+      }
+    },
+    "Biological factors can influence sleep and breathing patterns. This helps personalize your program." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "身体的な要因は、睡眠や呼吸のパターンに影響することがあります。この回答をプログラムの設定に使用します。"
           }
         }
       }
@@ -1028,6 +955,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "BMIが35以上ですか？"
+          }
+        }
+      }
+    },
+    "Body weight can affect breathing comfort during sleep. This helps us determine the safest starting schedule for you." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "体重は、睡眠中の呼吸のしやすさに影響することがあります。この回答を安全な開始設定の判断に使用します。"
           }
         }
       }
@@ -1076,12 +1014,56 @@
         }
       }
     },
+    "Breathing Habits" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呼吸の習慣"
+          }
+        }
+      }
+    },
     "Breathing Risk Score" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "呼吸リスクのスコア"
+          }
+        }
+      }
+    },
+    "Breathing Risks" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呼吸リスク"
+          }
+        }
+      }
+    },
+    "Breathing Self-Check" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呼吸セルフチェック"
+          }
+        }
+      }
+    },
+    "building drive" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠圧を高めている段階"
           }
         }
       }
@@ -1129,13 +1111,13 @@
         }
       }
     },
-    "Clinical References" : {
+    "Changes to sleep timing can affect mood stability. A healthcare provider should be involved before adjusting your sleep schedule." : {
       "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "臨床的根拠"
+            "value" : "睡眠時刻の変更は気分の安定に影響することがあります。スケジュールを調整する前に医療専門家へ相談してください。"
           }
         }
       }
@@ -1226,6 +1208,48 @@
         }
       }
     },
+    "Consolidating Sleep Window" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間帯を整える"
+          }
+        }
+      }
+    },
+    "Consult a Healthcare Provider" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "医療専門家にご相談ください"
+          }
+        }
+      }
+    },
+    "Consult a healthcare provider before modifying your sleep window." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠スケジュールを変更する前に、医療専門家にご相談ください。"
+          }
+        }
+      }
+    },
+    "Consult a healthcare provider to discuss whether a supervised sleep conditioning program is right for you." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "専門家の指導による睡眠コンディショニングプログラムが適切かどうか、医療専門家にご相談ください。"
+          }
+        }
+      }
+    },
     "Contact your clinician if sleepiness is severe or keeps getting worse." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1233,6 +1257,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "眠気が強い場合や悪化し続ける場合は、医療者に連絡してください。"
+          }
+        }
+      }
+    },
+    "Contact your healthcare provider if sleepiness is severe or keeps getting worse." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "眠気が強い場合や悪化し続ける場合は、医療専門家へ相談してください。"
+          }
+        }
+      }
+    },
+    "Continue to Screening" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリーニングへ進む"
+          }
+        }
+      }
+    },
+    "Continue to Self-Check" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セルフチェックへ進む"
           }
         }
       }
@@ -1395,6 +1452,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "眠いときは、運転、機械操作、危険な作業をしないでください。眠気が強い場合や日常生活の安全に支障が出た場合は、アプリの安全確認機能を使い、治療計画を調整できるよう医療者に連絡してください。"
+          }
+        }
+      }
+    },
+    "Do not drive, operate machinery, or perform hazardous tasks when you feel drowsy. If sleepiness becomes severe or interferes with safe daily activities, use the app's safety check and contact your healthcare provider so the program can be adjusted." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "眠いときは、運転、機械操作、危険な作業をしないでください。強い眠気で日常生活の安全に支障が出た場合は、アプリの安全チェックを使い、プログラムの調整について医療専門家へ相談してください。"
           }
         }
       }
@@ -1620,6 +1688,17 @@
         }
       }
     },
+    "Expanding Sleep Opportunity" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠機会を広げる"
+          }
+        }
+      }
+    },
     "Export Data" : {
       "localizations" : {
         "ja" : {
@@ -1641,12 +1720,34 @@
         }
       }
     },
+    "Export your sleep logs as a CSV file to share with your healthcare provider or sleep specialist." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠記録をCSVファイルとしてエクスポートして、医療専門家や睡眠専門医と共有できます。"
+          }
+        }
+      }
+    },
     "Export your sleep logs as a CSV file to share with your physician or sleep specialist." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡眠記録をCSVファイルとして書き出し、医師や専門医と共有することができます。"
+          }
+        }
+      }
+    },
+    "Extra caution is needed with suspected or diagnosed sleep apnea, bipolar disorder, seizure disorders, fall risk, pregnancy, shift work, or unstable health symptoms. Safety takes priority over strict adherence to the current window." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時無呼吸の疑いや診断、双極症、けいれん性疾患、転倒リスク、妊娠、交代制勤務、不安定な体調がある場合は、特に注意が必要です。現在の睡眠時間帯を守ることより、安全を優先してください。"
           }
         }
       }
@@ -1662,6 +1763,17 @@
         }
       }
     },
+    "Feeling unrested after a full night's sleep may suggest that sleep quality — not just quantity — needs attention." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十分な時間眠ったのに疲れが残る場合は、睡眠時間だけでなく、眠りの状態にも注意が必要です。"
+          }
+        }
+      }
+    },
     "Final awakening" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1669,6 +1781,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最後に目が覚めた時刻"
+          }
+        }
+      }
+    },
+    "Finish Setup" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を完了"
           }
         }
       }
@@ -1695,6 +1818,7 @@
       }
     },
     "Generate a privacy-safe, structured prompt containing your sleep logs and clinical parameters. You can copy and paste this into any external AI (like ChatGPT, Claude, or Gemini) for a deep analysis of your sleep patterns." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -1703,6 +1827,10 @@
           }
         }
       }
+    },
+    "Generate a privacy-safe, structured prompt containing your sleep logs and schedule parameters. You can copy and paste this into any external AI (like ChatGPT, Claude, or Gemini) for a summary of your sleep patterns." : {
+      "comment" : "A description of the AI sleep analyst feature.",
+      "isCommentAutoGenerated" : true
     },
     "Get bright light within 30 minutes of waking." : {
       "extractionState" : "stale",
@@ -1748,6 +1876,17 @@
         }
       }
     },
+    "Handling temporary sleepiness while staying safe." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全を守りながら、一時的な眠気に対処する方法。"
+          }
+        }
+      }
+    },
     "Has anyone observed you stop breathing during sleep?" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1760,6 +1899,7 @@
       }
     },
     "Health Screening" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -1770,11 +1910,23 @@
       }
     },
     "Health Warnings" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "健康上の注意点"
+          }
+        }
+      }
+    },
+    "healthy range" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康的な範囲"
           }
         }
       }
@@ -1792,12 +1944,24 @@
     },
     "High apnea risk detected. Your minimum sleep time will be set to 6 hours." : {
       "comment" : "A warning message displayed when the user's apnea risk is high.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "高リスクの無呼吸が検出されました。最小睡眠時間は6時間に設定されます。"
+          }
+        }
+      }
+    },
+    "High blood pressure and poor sleep quality can be related. A doctor can advise on whether sleep changes are appropriate." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高血圧と睡眠の状態には関連があります。睡眠習慣を変えてよいか、医師へ相談してください。"
           }
         }
       }
@@ -1831,6 +1995,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡眠中の呼吸が止まるリスクが高いと判定されました。最小睡眠時間は6時間に設定されます。"
+          }
+        }
+      }
+    },
+    "highly efficient" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠効率が非常に高い"
           }
         }
       }
@@ -1902,11 +2077,22 @@
       }
     },
     "I felt unsafe due to sleepiness today" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日、強い眠気により危険を感じた"
+          }
+        }
+      }
+    },
+    "I felt unsafe due to sleepiness yesterday" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨日、強い眠気により危険を感じた"
           }
         }
       }
@@ -1922,6 +2108,16 @@
         }
       }
     },
+    "I understand this is a personal self-help tool, not medical advice." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "個人向けのセルフケアツールであり、医療アドバイスではないことを理解しました。"
+          }
+        }
+      }
+    },
     "If you cannot sleep after ~20 minutes, get out of bed." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1933,6 +2129,16 @@
         }
       }
     },
+    "Important Notice" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重要なお知らせ"
+          }
+        }
+      }
+    },
     "In CBT-I, we use this mechanism deliberately. By restricting the time you spend in bed, adenosine builds up quickly, helping you fall asleep faster and stay asleep longer." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1940,6 +2146,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CBT-Iでは、この仕組みを意図的に活用します。就床時間を制限することでアデノシンが素早く蓄積され、寝つきが改善し、眠り続けやすくなります。"
+          }
+        }
+      }
+    },
+    "Increased drowsiness during schedule adjustment may raise fall risk. Extra caution and professional guidance are recommended." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケジュール調整中に眠気が強まると、転倒しやすくなることがあります。十分に注意し、医療専門家へ相談してください。"
           }
         }
       }
@@ -2064,12 +2281,34 @@
         }
       }
     },
+    "Let's customize your therapy." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたに合った治療を設定しましょう。"
+          }
+        }
+      }
+    },
     "Let's make sure CBT-I is right for you." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CBT-I（認知行動療法）がご自身に合っているか確認しましょう。"
+          }
+        }
+      }
+    },
+    "Let's set up your personal sleep routine." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分に合った睡眠習慣を設定しましょう。"
           }
         }
       }
@@ -2141,6 +2380,17 @@
         }
       }
     },
+    "Loud snoring can be a sign that breathing is interrupted during sleep, which may affect sleep quality." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大きないびきは、睡眠中に呼吸が途切れているサインのことがあり、眠りの状態に影響します。"
+          }
+        }
+      }
+    },
     "low" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2163,24 +2413,13 @@
         }
       }
     },
-    "Managing early-treatment sleepiness safely and effectively." : {
+    "Maintaining Sleep Schedule" : {
       "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "治療初期の眠気を安全かつ効果的に管理する。"
-          }
-        }
-      }
-    },
-    "Managing early-treatment sleepiness without compromising safety." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安全を優先しながら、治療初期の眠気に対処する。"
+            "value" : "睡眠スケジュールを維持"
           }
         }
       }
@@ -2235,6 +2474,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "首回りが40cm以上ですか？"
+          }
+        }
+      }
+    },
+    "Neck size is one of several factors used to assess breathing comfort during sleep." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首まわりの大きさは、睡眠中の呼吸のしやすさを確認する項目の一つです。"
           }
         }
       }
@@ -2303,6 +2553,28 @@
         }
       }
     },
+    "Next: Health Warnings" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次へ：健康上の注意点"
+          }
+        }
+      }
+    },
+    "Next: Safety Flags" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次へ：安全フラグの確認"
+          }
+        }
+      }
+    },
     "NIH State-of-the-Science on Manifestations and Management of Chronic Insomnia (2005). Morin CM et al. Psychological and behavioral treatment of insomnia. Sleep. 2006;29(11):1398–1414." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2310,6 +2582,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NIH慢性不眠症の症状と管理に関するサイエンス・オブ・ザ・ステート会議（2005年）. Morin CM 他. 不眠症の心理的・行動的治療. Sleep. 2006;29(11):1398–1414."
+          }
+        }
+      }
+    },
+    "No" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いいえ"
           }
         }
       }
@@ -2456,6 +2739,7 @@
       }
     },
     "One or more health warnings flagged. Please consult your doctor before starting sleep restriction." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -2499,7 +2783,19 @@
         }
       }
     },
+    "Pauses in breathing during sleep can interfere with restorative rest and are worth discussing with a healthcare provider." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠中に呼吸が止まると、十分に休めないことがあります。医療専門家へ相談してください。"
+          }
+        }
+      }
+    },
     "Physician Consultation Required" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -2639,6 +2935,7 @@
       }
     },
     "References" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -2670,6 +2967,16 @@
         }
       }
     },
+    "Research References" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参考文献"
+          }
+        }
+      }
+    },
     "Resist naps — they discharge sleep pressure prematurely." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2693,6 +3000,7 @@
       }
     },
     "Retake Health Screening" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -2702,12 +3010,33 @@
         }
       }
     },
+    "Retake Safety Self-Assessment" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全セルフアセスメントを再受験"
+          }
+        }
+      }
+    },
     "Retaking the screening will reset your sleep therapy parameters. Your sleep logs will be preserved. Continue?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "スクリーニングを再受診すると、睡眠制限の設定がリセットされます。これまでの睡眠記録は保存されます。続けますか？"
+          }
+        }
+      }
+    },
+    "Retaking the self-assessment will reset your sleep schedule parameters. Your sleep logs will be preserved. Continue?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セルフアセスメントを再受験すると、睡眠スケジュールのパラメータがリセットされます。睡眠ログは保持されます。続けますか？"
           }
         }
       }
@@ -2755,6 +3084,17 @@
         }
       }
     },
+    "Safety Flags" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全に関する確認"
+          }
+        }
+      }
+    },
     "Safety hold — no changes" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2795,6 +3135,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安全のための一時停止中"
+          }
+        }
+      }
+    },
+    "Safety Self-Assessment" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全セルフアセスメント"
+          }
+        }
+      }
+    },
+    "Safety Self-Check" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全セルフチェック"
+          }
+        }
+      }
+    },
+    "Safety Stability Hold" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全のため現状を維持"
           }
         }
       }
@@ -2859,6 +3231,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "スケジュールを適用しました。"
+          }
+        }
+      }
+    },
+    "Schedule Conditioning Disabled" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケジュールコンディショニングは無効です"
           }
         }
       }
@@ -2964,6 +3347,7 @@
     },
     "Sleep Apnea Risk — STOP-BANG" : {
       "comment" : "A title for the STOP-BANG sleep apnea risk assessment.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ja" : {
@@ -2985,6 +3369,17 @@
         }
       }
     },
+    "Sleep changes may affect seizure threshold. Please consult a healthcare provider before modifying your sleep schedule." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠の変化は、けいれん発作の起こりやすさに影響することがあります。睡眠スケジュールを変える前に医療専門家へ相談してください。"
+          }
+        }
+      }
+    },
     "Sleep deprivation lowers seizure threshold — CBT-I must be medically supervised." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2992,6 +3387,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡眠不足はけいれん発作の閾値を下げるため、CBT-Iは医師の指導のもとで行う必要があります。"
+          }
+        }
+      }
+    },
+    "Sleep Diary Mode Active" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠日記モード有効"
           }
         }
       }
@@ -3035,6 +3441,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "入眠までの時間"
+          }
+        }
+      }
+    },
+    "Sleep patterns naturally change with age. This helps us tailor the program to your needs." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠のパターンは年齢とともに変わります。この回答をプログラムの設定に使用します。"
           }
         }
       }
@@ -3171,6 +3588,17 @@
         }
       }
     },
+    "Sleep window conditioning temporarily adjusts time in bed so that it more closely matches the amount of sleep recorded in your diary, which can reduce time spent awake in bed." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間帯のコンディショニングでは、ベッドで過ごす時間を睡眠日記に記録された睡眠時間へ一時的に近づけ、ベッドで目が覚めている時間を減らします。"
+          }
+        }
+      }
+    },
     "Snoring from airway collapse is the most common OSA symptom." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3182,6 +3610,17 @@
         }
       }
     },
+    "Some tiredness can occur when a sleep window is first adjusted. Report severe sleepiness, and do not drive or perform hazardous tasks while drowsy." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間帯を調整した直後は、疲れや眠気が出ることがあります。強い眠気がある場合は記録し、眠いときは運転や危険な作業をしないでください。"
+          }
+        }
+      }
+    },
     "Some tiredness can occur when a sleep window is first tightened. Tiredness does not prove that treatment is working. Report severe sleepiness, and do not drive or perform hazardous tasks while drowsy." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3189,6 +3628,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "睡眠可能時間を短くした当初は、疲れや眠気が出ることがあります。疲れは治療が効いている証拠ではありません。強い眠気は報告し、眠いときは運転や危険な作業を避けてください。"
+          }
+        }
+      }
+    },
+    "Spending extra time in bed or napping can reduce the sleep pressure available at bedtime. Behavioral sleep conditioning uses a consistent schedule and, when appropriate, a limited sleep window to help sleep become more continuous." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必要以上にベッドで過ごしたり昼寝をしたりすると、就寝時の眠気が弱まることがあります。睡眠コンディショニングでは、一定のスケジュールと、必要に応じて短くした睡眠時間帯を使い、途切れにくい睡眠を目指します。"
           }
         }
       }
@@ -3226,6 +3676,17 @@
         }
       }
     },
+    "Stay out of bed until your scheduled bedtime." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決めた就寝時刻まではベッドに入らないようにしましょう。"
+          }
+        }
+      }
+    },
     "Stick to your prescribed bedtime and wake time, even on weekends." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3233,6 +3694,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "処方された就寝時刻と起床時刻を、週末も含めて守りましょう。"
+          }
+        }
+      }
+    },
+    "Stick to your scheduled bedtime and wake time, even on weekends." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週末も、決めた就寝時刻と起床時刻を守りましょう。"
           }
         }
       }
@@ -3250,6 +3722,7 @@
     },
     "STOP-BANG score" : {
       "comment" : "A label displayed in the middle of the risk gauge.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ja" : {
@@ -3337,6 +3810,16 @@
         }
       }
     },
+    "The app will keep your current sleep window at the next check-in." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次回のチェックインでも、現在の睡眠時間帯を維持します。"
+          }
+        }
+      }
+    },
     "The first 1–2 weeks of CBT-I often bring increased daytime fatigue. This is a normal, expected side effect of sleep consolidation — not a sign that the treatment is failing." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3344,6 +3827,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CBT-Iの最初の1〜2週間は、日中の疲労感が増すことがよくあります。これは睡眠統合の正常な副作用であり、治療の失敗を意味するものではありません。"
+          }
+        }
+      }
+    },
+    "The sleep conditioning program and behavioral techniques can cause a temporary increase in daytime sleepiness, especially early on. The timing and intensity vary from person to person." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠コンディショニングや行動の工夫を始めると、特に初めのうちは日中の眠気が一時的に強まることがあります。眠くなる時期や程度には個人差があります。"
           }
         }
       }
@@ -3392,14 +3886,36 @@
         }
       }
     },
+    "These conditions mean that changing your sleep schedule should only happen with guidance from a healthcare provider." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらの状態がある場合、睡眠スケジュールの変更は医療専門家の指導のもとでのみ行ってください。"
+          }
+        }
+      }
+    },
     "These conditions require medical supervision during sleep restriction." : {
       "comment" : "A description of the health warnings that can be displayed in the screening view.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "以下の状態に該当する場合、睡眠制限療法中に医師の指導が必要です。"
+          }
+        }
+      }
+    },
+    "These guidelines should be adapted if getting out of bed creates a fall risk or mobility problem. If you use any breathing support device during sleep, continue using it and discuss any difficulty with your healthcare provider." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ベッドから出ることで転倒や移動の危険が生じる場合は、この方法を調整してください。睡眠中に呼吸を助ける機器を使っている場合はそのまま使用し、困ったことがあれば医療専門家へ相談してください。"
           }
         }
       }
@@ -3411,6 +3927,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ベッドから出ることで転倒の危険がある場合や、移動が難しい場合は方法の調整が必要です。睡眠時無呼吸症候群でPAP療法を使っている方は、眠るときは必ず使用し、困ったことがあれば医療者に相談してください。"
+          }
+        }
+      }
+    },
+    "This app is for personal self-help and general wellness. It is not a medical device and does not diagnose conditions, provide medical advice, or replace care from a qualified healthcare provider. If you have health concerns, consult a doctor before changing your sleep habits." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリは、個人のセルフケアと健康管理を目的としています。医療機器ではなく、診断や医療アドバイスを行うものでも、医療専門家によるケアの代わりになるものでもありません。健康上の不安がある場合は、睡眠習慣を変える前に医師へ相談してください。"
           }
         }
       }
@@ -3743,6 +4269,91 @@
         }
       }
     },
+    "weekly_review.reason.minimum_floor" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sleep window has reached its safe minimum. Let's focus on consistency this week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠時間は安全な最短時間に達しています。今週は一貫したスケジュールを意識しましょう。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.safety_hold" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Safety first: We've locked your schedule to keep you alert and safe during the day."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全を最優先し、日中の覚醒と安全を保つため、今週のスケジュールは変更しません。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.se_between_85_90" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your sleep efficiency was %@%%. Keep this schedule consistent to lock in your sleep drive."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡眠効率は%@％でした。睡眠圧を定着させるため、このスケジュールを続けましょう。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.se_ge_90" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excellent work. Your sleep efficiency was %@%%. We are adding 15 minutes of sleep opportunity this week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よくできました。睡眠効率は%@％でした。今週は睡眠時間を15分延長します。"
+          }
+        }
+      }
+    },
+    "weekly_review.reason.se_lt_85" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your average sleep efficiency was %@%%. We are focusing your sleep window by 15 minutes to strengthen your sleep drive and reduce time awake in bed."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平均睡眠効率は%@％でした。睡眠圧を高め、ベッドで目覚めている時間を減らすため、睡眠時間を15分短縮します。"
+          }
+        }
+      }
+    },
     "When you feel tired during the first week of treatment, that is the therapy working. The fatigue is evidence of mounting sleep pressure that will consolidate your sleep." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3750,6 +4361,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "治療の第1週目に疲労感を覚えるのは、療法が機能している証拠です。疲れを感じることは、睡眠を統合する睡眠圧が高まっているサインです。"
+          }
+        }
+      }
+    },
+    "When you spend long periods awake in bed, the bed can become associated with alertness, frustration, or worry. Stimulus control is an evidence-based behavioral technique that rebuilds the connection between bed and sleep." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ベッドで長い時間起きていると、ベッドと緊張、いら立ち、不安が結びつくことがあります。刺激制御法は、ベッドと睡眠の結びつきを作り直す、研究に基づいた行動技法です。"
           }
         }
       }
@@ -3787,6 +4409,17 @@
         }
       }
     },
+    "Why does this matter?" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なぜ重要ですか？"
+          }
+        }
+      }
+    },
     "Window: %@" : {
       "localizations" : {
         "ja" : {
@@ -3819,6 +4452,48 @@
         }
       }
     },
+    "Yes" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい"
+          }
+        }
+      }
+    },
+    "Yesterday's daytime sleepiness" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨日の日中の眠気"
+          }
+        }
+      }
+    },
+    "Your answers determine whether the app offers schedule conditioning or stays in diary-only mode. This self-check is for personal use and does not provide medical clearance." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回答内容に応じて、スケジュールコンディショニングを利用するか、睡眠日記のみを使うかが決まります。このセルフチェックは個人利用を目的としており、医学的な許可を与えるものではありません。"
+          }
+        }
+      }
+    },
+    "Your answers indicate that changing your sleep schedule may require guidance from a doctor. You can still use the sleep diary and self-help lessons, but schedule conditioning is disabled." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回答内容から、睡眠スケジュールの変更には医師の助言が必要と判断されました。睡眠日記とセルフケア向けレッスンは引き続き利用できますが、スケジュールコンディショニングは無効です。"
+          }
+        }
+      }
+    },
     "Your changes have been saved." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3842,6 +4517,7 @@
       }
     },
     "Your screening data helps verify if CBT-I is safe for you and determines your therapy bounds." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -3852,6 +4528,7 @@
       }
     },
     "Your screening identified a condition that may need medical supervision during sleep restriction therapy." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -3873,6 +4550,7 @@
       }
     },
     "Your sleep time will not be reduced at your next review." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -3883,6 +4561,7 @@
       }
     },
     "Your sleep time will not change this week. You reported feeling unsafe due to sleepiness, or a health warning was detected. Please consult your doctor before continuing to reduce your sleep." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -3902,6 +4581,10 @@
           }
         }
       }
+    },
+    "Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or a safety flag was detected. Please consult a healthcare provider before continuing to adjust your sleep schedule." : {
+      "comment" : "A description of the safety pause.",
+      "isCommentAutoGenerated" : true
     },
     "Your sleep window will not change this week. You reported feeling unsafe due to sleepiness, or an active contraindication was detected. Please consult your physician before resuming sleep restriction." : {
       "extractionState" : "stale",

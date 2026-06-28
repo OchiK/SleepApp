@@ -295,7 +295,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					01302A86E44C0E1A3749EFDA = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 767N637NQL;
 					};
 				};
 			};
@@ -438,7 +438,7 @@
 				CODE_SIGN_ENTITLEMENTS = SleepApp/SleepApp.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 767N637NQL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "SleepApp uses your Apple Health sleep data to suggest times for your sleep diary.";
@@ -452,7 +452,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.SleepApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.indy4life.SleepApp;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -522,7 +522,7 @@
 				CODE_SIGN_ENTITLEMENTS = SleepApp/SleepApp.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 767N637NQL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "SleepApp uses your Apple Health sleep data to suggest times for your sleep diary.";
@@ -536,7 +536,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.SleepApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.indy4life.SleepApp;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

@@ -207,19 +207,19 @@ extension View {
     }
 }
 
-// MARK: - Physician Alert Card
+// MARK: - Professional Review Card
 
-struct PhysicianAlertCard: View {
+struct ProfessionalReviewCard: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "cross.case.fill")
                 .font(.title2)
                 .foregroundStyle(Color.seError)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Physician Consultation Required")
+                Text("Consult a Healthcare Provider")
                     .font(.roundedLabel())
                     .foregroundStyle(Color.seError)
-                Text("Your screening identified a condition that may need medical supervision during sleep restriction therapy.")
+                Text("Your answers indicate that changing your sleep schedule may require guidance from a doctor. You can still use the sleep diary and self-help lessons, but schedule conditioning is disabled.")
                     .font(.roundedFootnote())
                     .foregroundStyle(Color.onSurface.opacity(0.75))
             }
@@ -247,7 +247,7 @@ struct SafetyBannerView: View {
                 Text("Safety Warning Active")
                     .font(.roundedLabel())
                     .foregroundStyle(Color.seWarning)
-                Text("Your sleep time will not be reduced at your next review.")
+                Text("The app will keep your current sleep window at the next check-in.")
                     .font(.roundedCaption())
                     .foregroundStyle(Color.onSurface.opacity(0.75))
             }

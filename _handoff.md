@@ -1,25 +1,25 @@
-# Session State: CBT-I Sleep Tracker App UI/UX Audit & Upgrades
-**Date:** 2026-06-27
+# Session State: Update Daytime Sleepiness to Yesterday's Sleepiness
+**Date:** 2026-06-29
 
 ## 1. Objective Context
-In this session, we planned and fully implemented a three-phase UI/UX audit of the SwiftUI CBT-I Sleep Tracker App. The goals were to minimize cognitive friction for groggy or anxious users, eliminate default-false input errors in screening, replace intrusive modal disclaimers with inline helper cards, and shift visual styling to melatonin-friendly evening colors.
+Shifting the daytime sleepiness and safety checks from referring to "today's" sleepiness (which is recorded in the morning and thus inaccurate) to "yesterday's" daytime sleepiness. This requires updating UI strings and adjusting background calculations for:
+1. The Weekly review titration action in `CBTIEngine.swift` (excluding the first/oldest entry which contains data from before the review week).
+2. The Dashboard safety flag in `DashboardViewModel.swift` (checking if the actual safety date `wakeDayKey - 1` falls within the last 7 days).
 
 ## 2. Global Rules & Mental Model
-- **Circadian-Aware Theming:** Visual elements must dynamically adjust their hue profiles between daytime and night hours to support sleep hygiene.
-- **Explicit Inputs over Default Toggles:** Critical user profiling options (like STOP-BANG and medical contraindications) must use explicit Yes/No choices with no default state to ensure accurate clinician calculations.
-- **Supportive Copy & Color Tone:** Clinical window adjustments (like sleep compression) should use warm warnings (amber) instead of critical errors (red), and frame schedule compression positively as "Sleep Consolidation" to reduce sleep anxiety.
+- The app's diary entries are recorded in the morning.
+- An entry's `wakeDayKey` corresponds to the morning of waking up.
+- The sleepiness and safety status stored in an entry correspond to the day before (`wakeDayKey - 1`).
+- Titration weekly reviews and dashboard calculations must align with this offset to prevent early-week or late-week safety classification bugs.
 
 ## 3. File Map (What Changed & Why)
-- `SleepApp/Features/Common/DesignSystem.swift`: Converted color tokens to dynamic variables checked against `isEveningHour` (9:00 PM – 7:00 AM) to automatically shift the backdrop and brand hues to warm, low-contrast sunset profiles.
-- `SleepApp/Features/Diary/SleepDialView.swift`: Added `UIImpactFeedbackGenerator(style: .light)` in `snap` to create haptic snapping detents when dragging handles.
-- `SleepApp/Features/Diary/DiaryEntryView.swift`: Wrapped optional inputs in a collapsible extras drawer, conditionalized slider amber warning colors, and replaced the modal saved alert with a transient completion overlay.
-- `SleepApp/Features/Onboarding/ScreeningView.swift`: Redesigned screening into a 3-step page flow with explicit Yes/No pickers, collapsed detail boxes, and dynamic inline physician warning panels.
-- `DESIGN.md`: Updated heading spec guidelines from Serif to Rounded to resolve documentation-code drift.
+- `project.yml`: Configured `DEVELOPMENT_TEAM: "767N637NQL"` to use the "Kentaro Ochi" developer team, matching the local provisioning profiles and the Apple Development keychain certificate.
+- `SleepApp.xcodeproj`: Regenerated using `xcodegen generate` and verified successfully by building for real iOS devices (`iphoneos` target) via `xcodebuild`, confirming active certificate signing and provisioning profile creation.
+- `implementation_plan.md`: Created detailed design for updating `Localizable.xcstrings`, `DiaryEntryView.swift`, `CBTIEngine.swift`, and `DashboardViewModel.swift`.
 
 ## 4. Pending Blockers & Known Issues
-- All planned UI/UX Quick Wins, Screening Wizards, and Titration Reframings are complete, committed to Git, and build successfully.
-- Future work can explore Codex's suggested tab bar optimization (restructuring the main layout from 5 static tabs to a dynamic **Today** home screen that adjusts to the time of day).
+- None. The plan is complete and ready to be executed.
 
 ## 5. Next Step Prompt
 > **Prompt for Next Agent:**
-> "Read the `_handoff.md` file to re-hydrate context. Run a build with `xcodebuild -project SleepApp.xcodeproj -scheme SleepApp -sdk iphonesimulator build` to confirm compilation is clean. Review `SleepApp/Features/WeeklyReview/WeeklyReviewView.swift` to verify the reframed titration copy, and check `SleepApp/Features/Common/DesignSystem.swift` if you plan to refine the circadian evening color values further."
+> "Read the `_handoff.md` file and `implementation_plan.md` located at file:///Users/ken/.gemini/antigravity-ide/brain/b00af2cc-0265-40c2-bf35-08e5484c182a/implementation_plan.md. Execute the changes described in the plan to update the sleepiness UI labels and adjust the background calculations in `CBTIEngine.swift` and `DashboardViewModel.swift`."
