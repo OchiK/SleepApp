@@ -32,7 +32,7 @@ struct SleepSchoolView: View {
 
     private var progressHeader: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("CBT-I Core Curriculum")
+            Text("Sleep Conditioning Curriculum")
                 .sectionLabelStyle()
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("\(store.completedCount)")

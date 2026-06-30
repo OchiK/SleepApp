@@ -5,6 +5,7 @@ import Foundation
 final class DashboardViewModel: ObservableObject {
 
     @Published private(set) var recentEntries: [DiaryEntry] = []
+    @Published private(set) var hasSafetyFlag = false
 
     // Called by the view whenever @Query results change.
     func update(entries: [DiaryEntry]) {
@@ -22,9 +23,25 @@ final class DashboardViewModel: ObservableObject {
             return true
         }
 
+        let sevenDaysAgo = calendar.date(byAdding: .day, value: -7, to: today) ?? today
+
         let fmt = DateFormatter()
         fmt.dateFormat = "yyyy-MM-dd"
         fmt.timeZone = TimeZone.current
+
+        // Deduplicate entries by wakeDayKey (keeping the latest entry) before checking safety flags
+        var seenWakeDaysForSafety = Set<String>()
+        let safetyDeduplicated = entries.filter {
+            seenWakeDaysForSafety.insert($0.wakeDayKey).inserted
+        }
+
+        hasSafetyFlag = safetyDeduplicated.contains { entry in
+            guard entry.feltUnsafeDueToSleepiness else { return false }
+            guard let wakeDate = fmt.date(from: entry.wakeDayKey) else { return false }
+            guard let safetyDate = calendar.date(byAdding: .day, value: -1, to: wakeDate) else { return false }
+            return safetyDate >= sevenDaysAgo
+        }
+
         let todayKey = fmt.string(from: Date())
         let hasLoggedToday = entries.contains { $0.wakeDayKey == todayKey }
         
@@ -53,23 +70,6 @@ final class DashboardViewModel: ObservableObject {
 
     var eligibleNightCount: Int {
         recentEntries.filter { DiaryValidation.isValid(entry: $0) }.count
-    }
-
-    var hasSafetyFlag: Bool {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: Date())
-        let sevenDaysAgo = calendar.date(byAdding: .day, value: -6, to: today) ?? today
-
-        let fmt = DateFormatter()
-        fmt.dateFormat = "yyyy-MM-dd"
-        fmt.timeZone = TimeZone.current
-
-        return recentEntries.contains { entry in
-            guard entry.feltUnsafeDueToSleepiness else { return false }
-            guard let wakeDate = fmt.date(from: entry.wakeDayKey) else { return false }
-            guard let safetyDate = calendar.date(byAdding: .day, value: -1, to: wakeDate) else { return false }
-            return safetyDate >= sevenDaysAgo
-        }
     }
 
     // MARK: - Private Helpers

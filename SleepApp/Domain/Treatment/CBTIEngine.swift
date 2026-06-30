@@ -31,12 +31,13 @@ enum CBTIEngine {
             DiaryValidation.isValid(entry: $0) && seenWakeDays.insert($0.wakeDayKey).inserted
         }
         let minWindowFloor = (clinicalProfile?.isHighOSARisk == true) ? 360 : 300
-        let safetyByWakeDay = Dictionary(grouping: entries, by: \.wakeDayKey)
-            .map { wakeDayKey, entries in
-                (wakeDayKey: wakeDayKey, triggered: entries.contains { $0.feltUnsafeDueToSleepiness })
-            }
-            .sorted { $0.wakeDayKey < $1.wakeDayKey }
-        let safetyTriggered = safetyByWakeDay.dropFirst().contains { $0.triggered }
+        
+        // Deduplicate entries by wakeDayKey (keeping the latest entry) before checking for safety flags
+        var seenWakeDaysForSafety = Set<String>()
+        let safetyDeduplicated = entries.filter {
+            seenWakeDaysForSafety.insert($0.wakeDayKey).inserted
+        }
+        let safetyTriggered = safetyDeduplicated.contains { $0.feltUnsafeDueToSleepiness }
 
         if clinicalProfile?.contraindicationsFlagged == true || safetyTriggered {
             let statistics = weeklyStatistics(for: validEntries)

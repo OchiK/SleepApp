@@ -149,7 +149,7 @@ final class StorageService {
         let descriptor = FetchDescriptor<DiaryEntry>(sortBy: [SortDescriptor(\.bedEntryAt, order: .forward)])
         let entries = (try? modelContext.fetch(descriptor)) ?? []
         
-        var csvString = "Date,Bedtime,Lights Out,Final Awakening,Out of Bed,Time to Fall Asleep (min),Night Wakes (min),Awakenings,Sleep Efficiency,Satisfaction,Daytime Sleepiness,Felt Unsafe,Notes\n"
+        var csvString = "Date,Bedtime,Lights Out,Final Awakening,Out of Bed,Time to Fall Asleep (min),Night Wakes (min),Awakenings,Sleep Efficiency,Satisfaction,Daytime Sleepiness (Previous Day),Felt Unsafe (Previous Day),Notes\n"
         
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm"

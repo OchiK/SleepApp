@@ -95,7 +95,7 @@ extension CBTILesson {
         paragraphs: [
             "The sleep conditioning program and behavioral techniques can cause a temporary increase in daytime sleepiness, especially early on. The timing and intensity vary from person to person.",
             "Do not drive, operate machinery, or perform hazardous tasks when you feel drowsy. If sleepiness becomes severe or interferes with safe daily activities, use the app's safety check and contact your healthcare provider so the program can be adjusted.",
-            "Extra caution is needed with suspected or diagnosed sleep apnea, bipolar disorder, seizure disorders, fall risk, pregnancy, shift work, or unstable health symptoms. Safety takes priority over strict adherence to the current window."
+            "Extra caution is needed with possible breathing interruptions during sleep, bipolar disorder, seizure disorders, fall risk, pregnancy, shift work, or unstable health symptoms. Safety takes priority over strict adherence to the current window."
         ],
         tips: [
             "Never drive or do hazardous work while drowsy.",

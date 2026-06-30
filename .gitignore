@@ -77,3 +77,13 @@ fastlane/test_output
 # https://github.com/johnno1962/injectionforxcode
 
 iOSInjectionProject/
+
+# XcodeGen & Xcode Projects
+*.xcodeproj
+*.xcworkspace
+
+# AI Agent & Local Scratch Files
+.agents/
+scratch/
+_handoff.md
+*.xcloc

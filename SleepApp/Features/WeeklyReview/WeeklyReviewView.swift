@@ -32,6 +32,17 @@ struct WeeklyReviewView: View {
         }
     }
 
+    private var nonDeduplicatedRecentEntries: [DiaryEntry] {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let intervalStart = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+        let intervalEnd = calendar.date(byAdding: .day, value: 1, to: today) ?? Date.distantFuture
+        return allEntries.filter { entry in
+            entry.outOfBedAt >= intervalStart &&
+            entry.outOfBedAt < intervalEnd
+        }
+    }
+
     private var clinicalProfile: ClinicalProfile? { profiles.first }
     private var isTrackingOnly: Bool {
         guard let p = clinicalProfile else { return false }
@@ -259,7 +270,7 @@ struct WeeklyReviewView: View {
 
     private func calculateRecommendation() {
         viewModel.calculate(
-            entries: recentEntries,
+            entries: nonDeduplicatedRecentEntries,
             currentWindowMinutes: priorWindow,
             fixedWakeMinuteOfDay: fixedWakeMinuteOfDay,
             clinicalProfile: clinicalProfile
